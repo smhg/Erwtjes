@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erwtjes: audio test</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 1.2rem; background: #f6f1e4; color: #33402f; }
+  h1 { font-size: 1.2rem; margin: 0 0 .4rem; }
+  h2 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
+  p { margin: .3rem 0; max-width: 60rem; }
+  .row { display: flex; flex-wrap: wrap; gap: .5rem; }
+  button { font: inherit; padding: .55rem .9rem; border-radius: .7rem; border: 1px solid #a9b89a; background: #fffdf6; color: inherit; cursor: pointer; }
+  button:active { background: #e3ecd3; }
+  label { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .8rem; border-radius: .7rem; background: #e9efdc; }
+  input[type=checkbox] { width: 1.2rem; height: 1.2rem; }
+  #status { font-family: ui-monospace, monospace; font-size: .85rem; color: #5b6a52; }
+  pre { background: #fffdf6; border: 1px solid #d9dcc8; border-radius: .7rem; padding: .7rem; font-size: .8rem; overflow: auto; max-height: 30rem; }
+</style>
+</head>
+<body>
+<h1>Erwtjes: audio test</h1>
+<p>Every button unlocks the sound on its first tap. Effects should sit clearly above the music; nothing should be sudden or sharp.</p>
+<p id="status">not unlocked</p>
+
+<h2>Mood</h2>
+<div class="row">
+  <label><input type="checkbox" id="t-sfx" checked> effects</label>
+  <label><input type="checkbox" id="t-music"> music</label>
+  <label><input type="checkbox" id="t-rain"> rain</label>
+  <label><input type="checkbox" id="t-night"> night</label>
+  <button id="b-suspend">suspend</button>
+  <button id="b-resume">resume</button>
+</div>
+
+<h2>Effects</h2>
+<div class="row" id="sounds"></div>
+
+<h2>Combinations</h2>
+<div class="row">
+  <button id="b-peas">run of 8 peas</button>
+  <button id="b-peas13">run of 13 peas</button>
+  <button id="b-shell">pop + 5 peas</button>
+  <button id="b-meow0">meow 1 (mew)</button>
+  <button id="b-meow1">meow 2 (mrrp)</button>
+  <button id="b-meow2">meow 3 (mee-ow)</button>
+  <button id="b-unknown">unknown name (silent)</button>
+</div>
+
+<h2>Levels (rendered offline, no ears needed)</h2>
+<div class="row">
+  <button id="b-measure">measure all</button>
+  <button id="b-score">show 16 bars of the composer</button>
+</div>
+<pre id="out">peak: highest sample · rms: whole buffer · loud: loudest 100 ms · air: share of the time that is silent</pre>
+
+<script type="module">
+import { audio, audioDev } from '../js/audio.js';
+
+const $ = (id) => document.getElementById(id);
+const out = $('out');
+const say = (text) => { out.textContent += '\n' + text; console.log(text); };
+
+function button(parent, label, fn) {
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.dataset.name = label;
+  b.addEventListener('click', () => { audio.unlock(); fn(); });
+  parent.appendChild(b);
+  return b;
+}
+
+for (const name of audioDev.names) button($('sounds'), name, () => audio.sfx(name));
+
+function peas(n, gap) {
+  for (let i = 0; i < n; i++) setTimeout(() => audio.sfx('pea', { step: i }), i * gap);
+}
+const on = (id, fn) => $(id).addEventListener('click', () => { audio.unlock(); fn(); });
+on('b-peas', () => peas(8, 90));
+on('b-peas13', () => peas(13, 90));
+on('b-shell', () => { audio.sfx('pop'); setTimeout(() => peas(5, 90), 160); });
+on('b-meow0', () => audio.sfx('meow', { variant: 0 }));
+on('b-meow1', () => audio.sfx('meow', { variant: 1 }));
+on('b-meow2', () => audio.sfx('meow', { variant: 2 }));
+on('b-unknown', () => audio.sfx('thunder'));
+on('b-suspend', () => audio.suspend());
+on('b-resume', () => audio.resume());
+
+const toggle = (id, fn) => $(id).addEventListener('change', (e) => { audio.unlock(); fn(e.target.checked); });
+toggle('t-sfx', (v) => audio.setSfx(v));
+toggle('t-music', (v) => audio.setMusic(v));
+toggle('t-rain', (v) => audio.setRain(v));
+toggle('t-night', (v) => audio.setNight(v));
+
+setInterval(() => {
+  $('status').textContent = `context: ${audioDev.state} · live sources: ${audioDev.live} · music: ${audioDev.playing ? 'bar ' + audioDev.bar : 'off'} · timer: ${audioDev.timer ? 'on' : 'off'}`;
+}, 250);
+
+// ---- measuring
+
+const pad = (s, n) => String(s).padEnd(n);
+const row = (label, m) => `${pad(label, 22)} peak ${pad(m.peak.toFixed(3), 7)} rms ${pad(m.rms.toFixed(3), 7)} loud ${pad(m.loud.toFixed(3), 7)} air ${Math.round(m.air * 100)}%`;
+
+// Listens to the real output for a while: the highest sample that went to the speakers.
+async function listen(ms) {
+  const ctx = audioDev.ctx;
+  const an = ctx.createAnalyser();
+  an.fftSize = 2048;
+  audioDev.output.connect(an);
+  const buf = new Float32Array(an.fftSize);
+  let peak = 0;
+  let heard = 0;
+  let polls = 0;
+  const end = performance.now() + ms;
+  while (performance.now() < end) {
+    an.getFloatTimeDomainData(buf);
+    let p = 0;
+    for (let i = 0; i < buf.length; i++) p = Math.max(p, Math.abs(buf[i]));
+    peak = Math.max(peak, p);
+    polls++;
+    if (p > 0.002) heard++;
+    await new Promise((r) => setTimeout(r, 40));
+  }
+  audioDev.output.disconnect(an);
+  return { peak: Math.round(peak * 1000) / 1000, heard: Math.round((heard / polls) * 100) + '% of the time' };
+}
+
+async function measureAll() {
+  const result = { sfx: {}, mixes: {} };
+  say('--- effects, each alone (2.6 s)');
+  for (const name of audioDev.names) {
+    const m = audioDev.measure(await audioDev.render(2.6, { sfx: [{ t: 0.05, name, opts: name === 'meow' ? { variant: 0 } : {} }] }));
+    result.sfx[name] = m;
+    say(row(name, m));
+  }
+  const mixes = [
+    ['meow 2', 2, { sfx: [{ t: 0.05, name: 'meow', opts: { variant: 1 } }] }],
+    ['meow 3', 2, { sfx: [{ t: 0.05, name: 'meow', opts: { variant: 2 } }] }],
+    ['8 peas', 2.5, { sfx: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ t: 0.05 + i * 0.09, name: 'pea', opts: { step: i } })) }],
+    ['music day 60 s', 60, { music: true, seed: 7 }],
+    ['music day 60 s (b)', 60, { music: true, seed: 1234 }],
+    ['music night 60 s', 60, { music: true, night: true, seed: 7 }],
+    ['rain 10 s', 10, { rain: true }],
+    ['crickets 20 s', 20, { night: true }],
+    ['all at once 20 s', 20, {
+      music: true, rain: true, seed: 3,
+      sfx: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ t: 3 + i * 0.09, name: 'pea', opts: { step: i } }))
+        .concat([{ t: 3.1, name: 'levelup' }, { t: 3.2, name: 'discover' }, { t: 3.3, name: 'purr' }, { t: 9, name: 'meow', opts: { variant: 2 } }]),
+    }],
+  ];
+  say('--- mixes');
+  for (const [label, seconds, what] of mixes) {
+    const m = audioDev.measure(await audioDev.render(seconds, what));
+    result.mixes[label] = m;
+    say(row(label, m));
+  }
+  return result;
+}
+
+const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+function noteName(f) {
+  const midi = Math.round(69 + 12 * Math.log2(f / 440));
+  return NAMES[midi % 12] + (Math.floor(midi / 12) - 1);
+}
+
+// The composer's bars as text: per bar the eighth (0..7) and the name of every note.
+function score(bars, seed, night, detail) {
+  const c = audioDev.compose(bars, seed, night);
+  const BAR = audioDev.barSeconds;
+  const lines = [];
+  for (const s of c.sections) {
+    lines.push(`bar ${pad(s.bar, 3)} ${s.key}  ${pad(s.prog, 12)} ${s.form}  ${pad(s.texture, 4)} ${s.timbre}`);
+    if (!detail) continue;
+    for (let b = s.bar; b < s.bar + 4 && b < bars; b++) {
+      const part = (kind) => c.notes.filter((n) => n.kind === kind && Math.floor((n.t + 0.001) / BAR) === b)
+        .map((n) => Math.round((n.t - b * BAR) / (BAR / 8)) + ':' + noteName(n.f)).join(' ');
+      lines.push(`   ${pad(b, 3)} melody ${pad(part('mel'), 34)} bass ${pad(part('bass'), 16)} chord ${part('arp')}`);
+    }
+  }
+  const count = { mel: 0, bass: 0, arp: 0 };
+  let lo = 1e9;
+  let hi = 0;
+  for (const n of c.notes) {
+    count[n.kind]++;
+    if (n.kind === 'mel') { lo = Math.min(lo, n.f); hi = Math.max(hi, n.f); }
+  }
+  lines.push(`notes in ${bars} bars: melody ${count.mel}, bass ${count.bass}, broken chord ${count.arp}; melody ${Math.round(lo)} to ${Math.round(hi)} Hz`);
+  return lines.join('\n');
+}
+
+$('b-measure').addEventListener('click', () => { measureAll(); });
+$('b-score').addEventListener('click', () => { say(score(16, Math.floor(Math.random() * 1e6), $('t-night').checked, true)); });
+
+// for dev/tests/audio.json
+window.T = { audio, audioDev, measureAll, score, peas, listen };
+</script>
+</body>
+</html>

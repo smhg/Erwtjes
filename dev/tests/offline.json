@@ -1,0 +1,19 @@
+{
+  "url": "http://localhost:8377/index.html?debug",
+  "size": [1280, 800],
+  "steps": [
+    { "until": "window.EW_READY === true", "timeout": 30000 },
+    { "until": "navigator.serviceWorker.controller !== null", "timeout": 30000 },
+    { "eval": "caches.keys().then(async (ks) => JSON.stringify({ stores: ks, files: (await (await caches.open(ks[0])).keys()).length }))", "log": "cache" },
+    { "eval": "fetch('/__off').then((r) => r.text())", "log": "server" },
+    { "eval": "fetch('/img/does-not-exist.webp').then((r) => r.status, (e) => 'failed')", "log": "uncached request while off" },
+    { "eval": "location.reload(); 1" },
+    { "wait": 1500 },
+    { "until": "window.EW_READY === true", "timeout": 30000 },
+    { "clickSel": "#btn-play" },
+    { "wait": 1200 },
+    { "shot": "o-offline.png" },
+    { "eval": "JSON.stringify({ missing: [...document.querySelectorAll('.missing')].length, imgs: [...document.images].filter((i) => !i.naturalWidth).length })", "log": "broken pictures" },
+    { "eval": "fetch('/__on').then((r) => r.text(), () => 'x')", "log": "server" }
+  ]
+}

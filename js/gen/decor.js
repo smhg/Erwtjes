@@ -1,0 +1,26 @@
+// Written by dev/bake.mjs from art/decor.js. Do not edit. id: [width, height, anchorX, anchorY]
+export default {
+ "decor-kussen": [150, 80, 75, 70],
+ "decor-bloempot": [100, 130, 50, 120],
+ "decor-bankje": [200, 130, 100, 120],
+ "decor-vogelbad": [120, 160, 60, 150],
+ "decor-paddenstoelen": [170, 100, 85, 90],
+ "decor-lantaarn": [90, 180, 45, 170],
+ "decor-slakkenhotel": [130, 150, 65, 140],
+ "decor-vogelhuisje": [110, 210, 55, 200],
+ "decor-kabouter": [90, 130, 45, 120],
+ "decor-krabpaal": [130, 190, 65, 180],
+ "decor-kruiwagen": [190, 140, 95, 130],
+ "decor-slingers": [300, 120, 150, 110],
+ "decor-vijvertje": [220, 110, 110, 100],
+ "decor-wolmand": [130, 110, 65, 100],
+ "decor-bijenhotel": [120, 180, 60, 170],
+ "decor-windgong": [90, 190, 45, 180],
+ "decor-zonnewijzer": [110, 130, 55, 120],
+ "decor-schommel": [170, 210, 85, 200],
+ "decor-picknick": [220, 110, 110, 100],
+ "decor-kattenhuisje": [180, 170, 90, 160],
+ "obj-barrel": [110, 150, 55, 142],
+ "obj-table": [200, 140, 100, 132],
+ "obj-sign": [100, 150, 50, 142]
+};

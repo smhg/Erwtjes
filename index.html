@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Erwtjes</title>
+  <meta name="description" content="Een rustig spel over erwtjes kweken in je eigen bostuintje, met poezen.">
+  <meta name="theme-color" content="#f6eedd">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="stage">
+    <!-- the garden -->
+    <div id="scene">
+      <div id="bg"></div>
+      <div id="sky"></div>
+      <div id="things"></div>
+      <div id="tint"></div>
+      <div id="rain"></div>
+      <div id="glow"></div>
+    </div>
+
+    <!-- counters and buttons on top of the garden -->
+    <div id="hud" hidden>
+      <div id="hud-tl">
+        <button class="lvl" id="btn-level"><b id="lvl-n">1</b></button>
+        <button class="tag" id="btn-peas"><span class="ico" data-icon="ic-peas"></span><b id="n-peas">0</b></button>
+        <div class="tag" id="tag-hearts"><span class="ico" data-icon="ic-heart"></span><b id="n-hearts">0</b></div>
+        <div class="xp"><i id="xp-fill"></i></div>
+      </div>
+      <button id="quest"><span class="q-ico" id="q-ico"></span><span class="q-body"><span id="q-text"></span><span class="q-bar" id="q-bar"><i id="q-fill"></i><em id="q-num"></em></span></span></button>
+      <div id="hud-tr">
+        <button class="disc" id="btn-book" data-icon="ic-book"></button>
+        <button class="disc" id="btn-settings" data-icon="ic-gear"></button>
+      </div>
+      <div id="bar">
+        <button class="disc tool" id="btn-can" data-icon="ic-can"><span class="pips" id="can-pips"></span></button>
+        <button class="disc tool" id="btn-seed"><span class="seed" id="seed-ico"></span><span class="badge" id="seed-n" hidden></span></button>
+        <button class="disc tool" id="btn-shell" data-icon="ic-doppen"><span class="badge" id="shell-n" hidden></span></button>
+        <button class="disc tool" id="btn-cats" data-icon="ic-paw"><span class="badge" id="cats-n" hidden></span></button>
+        <button class="disc tool" id="btn-shop" data-icon="ic-shop"></button>
+        <button class="disc tool" id="btn-map" data-icon="ic-map"><span class="badge dot" id="map-n" hidden></span></button>
+      </div>
+      <div id="placing" hidden><span id="placing-text"></span><button class="mini" id="placing-cancel" data-icon="ic-close"></button></div>
+    </div>
+
+    <!-- the shelling table -->
+    <div id="shell" hidden>
+      <div id="shell-bg"></div>
+      <div id="shell-pods"></div>
+      <div id="shell-bowl"></div>
+      <div id="shell-fx"></div>
+      <button class="disc" id="shell-back" data-icon="ic-back"></button>
+      <div class="tag" id="shell-count"><span class="ico" data-icon="ic-peas"></span><b id="shell-n-peas">0</b></div>
+      <div id="shell-msg"></div>
+    </div>
+
+    <!-- the map -->
+    <div id="map" hidden>
+      <div id="map-bg"></div>
+      <div id="map-places"></div>
+      <button class="disc" id="map-back" data-icon="ic-back"></button>
+      <h2 id="map-title"></h2>
+    </div>
+
+    <div id="fx"></div>
+    <div id="overlay" hidden><div id="panel" class="paper"></div></div>
+    <div id="toasts"></div>
+
+    <!-- start screen -->
+    <div id="title">
+      <div id="title-bg"></div>
+      <div class="title-card">
+        <h1 id="title-name">Erwtjes</h1>
+        <p id="title-sub"></p>
+        <div id="title-load"><i id="title-fill"></i></div>
+        <button class="btn green" id="btn-play" hidden></button>
+        <div id="title-langs"><button class="lang" data-lang="nl">Nederlands</button><button class="lang" data-lang="hu">Magyar</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="turn"><div class="turn-card"><div class="turn-ico"></div><p id="turn-text"></p></div></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -13,16 +13,16 @@ export const VARIETIES = [
   { id: 'blauw', tier: 2, grow: 14, perPod: [4, 6], pod: '#7d6a9c', pea: '#8f7fb3', flower: '#c58fb5', heart: '#7d4f86', leaf: '#7a9c66', shape: 'round' },
   { id: 'kapu', tier: 2, grow: 14, perPod: [4, 5], pod: '#a3905f', pea: '#a98866', flower: '#d8a3bd', heart: '#8c4a6a', leaf: '#86a360', shape: 'speckled' },
   { id: 'suiker', tier: 2, grow: 15, perPod: [5, 7], pod: '#b9dc7a', pea: '#c4e283', flower: '#fdf6f0', heart: '#f0c9d0', leaf: '#8dba66', shape: 'plump' },
-  { id: 'dauw', tier: 3, grow: 16, perPod: [4, 6], pod: '#a9d6cf', pea: '#a4d8d4', flower: '#eaf6f5', heart: '#9cc9d4', leaf: '#7fb08f', shape: 'dew' },
-  { id: 'lila', tier: 3, grow: 16, perPod: [4, 6], pod: '#b9a3d0', pea: '#b6a0d6', flower: '#d9c8ea', heart: '#9a7fc0', leaf: '#86a37a', shape: 'round' },
-  { id: 'zon', tier: 3, grow: 18, perPod: [4, 6], pod: '#eba85a', pea: '#ee9f4a', flower: '#f7d774', heart: '#e88f3a', leaf: '#93b060', shape: 'sun' },
-  { id: 'roos', tier: 4, grow: 20, perPod: [4, 5], pod: '#e3a0aa', pea: '#e59aa8', flower: '#f3b6c0', heart: '#d9707f', leaf: '#7fa468', shape: 'rose' },
-  { id: 'hart', tier: 4, grow: 22, perPod: [3, 5], pod: '#dc7f86', pea: '#dd6f7c', flower: '#f6c5cc', heart: '#dd6f7c', leaf: '#7fa468', shape: 'heart' },
-  { id: 'maan', tier: 4, grow: 22, perPod: [3, 5], pod: '#d9dde6', pea: '#e6e8ee', flower: '#f1f1f6', heart: '#b9c3dc', leaf: '#8aa79a', shape: 'moon' },
-  { id: 'ster', tier: 5, grow: 24, perPod: [3, 5], pod: '#4f5f8f', pea: '#55669a', flower: '#8f9fd0', heart: '#f0d77a', leaf: '#6f957f', shape: 'star' },
-  { id: 'regenboog', tier: 5, grow: 26, perPod: [5, 7], pod: '#e9a0a0', pea: '#9cc9d4', flower: '#f6e3a0', heart: '#d98a90', leaf: '#7fa65e', shape: 'rainbow' },
-  { id: 'goud', tier: 5, grow: 30, perPod: [2, 3], pod: '#e5bf4f', pea: '#ecc452', flower: '#fbe9a8', heart: '#e0a93a', leaf: '#9ab45e', shape: 'gold' },
-  { id: 'poes', tier: 4, grow: 18, perPod: [4, 6], pod: '#e3a868', pea: '#e6ad6e', flower: '#f8ecd6', heart: '#e8b3aa', leaf: '#7fa65e', shape: 'cat' },
+  { id: 'dauw', tier: 3, grow: 20, perPod: [4, 6], pod: '#a9d6cf', pea: '#a4d8d4', flower: '#eaf6f5', heart: '#9cc9d4', leaf: '#7fb08f', shape: 'dew' },
+  { id: 'lila', tier: 3, grow: 20, perPod: [4, 6], pod: '#b9a3d0', pea: '#b6a0d6', flower: '#d9c8ea', heart: '#9a7fc0', leaf: '#86a37a', shape: 'round' },
+  { id: 'zon', tier: 3, grow: 22, perPod: [4, 6], pod: '#eba85a', pea: '#ee9f4a', flower: '#f7d774', heart: '#e88f3a', leaf: '#93b060', shape: 'sun' },
+  { id: 'roos', tier: 4, grow: 28, perPod: [4, 5], pod: '#e3a0aa', pea: '#e59aa8', flower: '#f3b6c0', heart: '#d9707f', leaf: '#7fa468', shape: 'rose' },
+  { id: 'hart', tier: 4, grow: 30, perPod: [3, 5], pod: '#dc7f86', pea: '#dd6f7c', flower: '#f6c5cc', heart: '#dd6f7c', leaf: '#7fa468', shape: 'heart' },
+  { id: 'maan', tier: 4, grow: 30, perPod: [3, 5], pod: '#d9dde6', pea: '#e6e8ee', flower: '#f1f1f6', heart: '#b9c3dc', leaf: '#8aa79a', shape: 'moon' },
+  { id: 'ster', tier: 5, grow: 36, perPod: [3, 5], pod: '#4f5f8f', pea: '#55669a', flower: '#8f9fd0', heart: '#f0d77a', leaf: '#6f957f', shape: 'star' },
+  { id: 'regenboog', tier: 5, grow: 36, perPod: [5, 7], pod: '#e9a0a0', pea: '#9cc9d4', flower: '#f6e3a0', heart: '#d98a90', leaf: '#7fa65e', shape: 'rainbow' },
+  { id: 'goud', tier: 5, grow: 45, perPod: [2, 3], pod: '#e5bf4f', pea: '#ecc452', flower: '#fbe9a8', heart: '#e0a93a', leaf: '#9ab45e', shape: 'gold' },
+  { id: 'poes', tier: 4, grow: 24, perPod: [4, 6], pod: '#e3a868', pea: '#e6ad6e', flower: '#f8ecd6', heart: '#e8b3aa', leaf: '#7fa65e', shape: 'cat' },
 ];
 export const VARIETY = Object.fromEntries(VARIETIES.map((v) => [v.id, v]));
 
@@ -54,19 +54,19 @@ export const WATER_LASTS = 2; // growth steps covered by one watering
 // gift: what the cat brings at friendship level 1. hints: crossings whispered at friendship 2 and 4.
 // role: the helper habit once the cat has moved in (friendship 3).
 export const CATS = [
-  { id: 'mies', level: 1, fav: 'groen', gift: { pea: 'geel', n: 3 }, hints: ['suiker', 'zon'], role: 'dopper',
+  { id: 'mies', level: 1, fav: 'groen', gift: { pea: 'geel', n: 3 }, hints: ['dauw', 'zon'], role: 'dopper',
     coat: { kind: 'tabby', base: '#e3a868', dark: '#c88446', light: '#f8ecd6', eye: '#3f302a', nose: '#d8898a' } },
-  { id: 'pluis', level: 3, fav: 'geel', gift: { pea: 'blauw', n: 3 }, hints: ['lila', 'dauw'], role: 'vinder',
+  { id: 'pluis', level: 3, fav: 'geel', gift: { pea: 'blauw', n: 3 }, hints: ['lila', 'roos'], role: 'vinder',
     coat: { kind: 'fluffy', base: '#f7f1e6', dark: '#e3d8c8', light: '#fffaf2', eye: '#6f9bb5', nose: '#e2a3a6' } },
-  { id: 'wolkje', level: 4, fav: 'peul', gift: { decor: 'kussen' }, hints: ['roos', 'maan'], role: 'gieter',
+  { id: 'wolkje', level: 4, fav: 'peul', gift: { decor: 'kussen' }, hints: ['maan', 'hart'], role: 'gieter',
     coat: { kind: 'tabby', base: '#a9aeb3', dark: '#868c93', light: '#eeeae2', eye: '#7b9a62', nose: '#c98f92' } },
-  { id: 'tijger', level: 5, fav: 'blauw', gift: { peas: 30 }, hints: ['hart', 'ster'], role: 'slak',
+  { id: 'tijger', level: 5, fav: 'blauw', gift: { peas: 30 }, hints: ['regenboog', 'ster'], role: 'slak',
     coat: { kind: 'tabby', base: '#b4906a', dark: '#6f5540', light: '#efe2cc', eye: '#8a8f4a', nose: '#b9787a' } },
-  { id: 'vlekje', level: 6, needs: 'kussen', fav: 'suiker', gift: { decor: 'bloempot' }, hints: ['regenboog'], role: 'bij',
+  { id: 'vlekje', level: 6, needs: 'kussen', fav: 'suiker', gift: { decor: 'bloempot' }, hints: ['goud'], role: 'bij',
     coat: { kind: 'calico', base: '#f8f1e4', dark: '#4f433d', mid: '#e0a060', light: '#fffaf2', eye: '#8a8f4a', nose: '#e2a3a6' } },
   { id: 'sokje', level: 8, fav: 'kapu', gift: { peas: 40 }, hints: ['goud'], role: 'plukker',
     coat: { kind: 'tuxedo', base: '#4f4947', dark: '#3d3836', light: '#f8f1e4', eye: '#c9a94e', nose: '#d8898a' } },
-  { id: 'moortje', level: 7, night: true, fav: 'lila', gift: { decor: 'lantaarn' }, hints: [], role: 'nacht',
+  { id: 'dropje', level: 7, night: true, fav: 'lila', gift: { decor: 'lantaarn' }, hints: [], role: 'nacht',
     coat: { kind: 'solid', base: '#55504f', dark: '#433f3e', light: '#6b6564', eye: '#d9b84e', nose: '#8f6f70' } },
   { id: 'karamel', level: 10, needs: 'krabpaal', fav: 'zon', gift: { peas: 50 }, hints: [], role: 'hartje',
     coat: { kind: 'point', base: '#f1e3c8', dark: '#8a6a52', light: '#faf3e2', eye: '#6f9bb5', nose: '#a8787a' } },
@@ -76,7 +76,7 @@ export const CATS = [
     coat: { kind: 'moon', base: '#e6e6ec', dark: '#bfc3d2', light: '#fbfbfd', eye: '#9a8fc4', nose: '#d9a9b6' } },
 ];
 export const CAT = Object.fromEntries(CATS.map((c) => [c.id, c]));
-export const FRIEND_STEPS = [3, 8, 16, 28, 45]; // hearts with one cat needed for friendship 1..5
+export const FRIEND_STEPS = [3, 10, 22, 40, 65]; // hearts with one cat needed for friendship 1..5
 export const MOVE_IN = 3; // friendship at which a cat comes to live in the garden and starts helping
 
 // ---------------------------------------------------------------- animals and sights (nature diary)
@@ -105,32 +105,33 @@ export const CRITTER = Object.fromEntries(CRITTERS.map((c) => [c.id, c]));
 // ---------------------------------------------------------------- decorations
 // cost: { hearts } or { pea, n }. level: garden level from which the stall sells it.
 export const DECOR = [
-  { id: 'kussen', level: 3, cost: { hearts: 4 } },
-  { id: 'bloempot', level: 3, cost: { hearts: 3 } },
-  { id: 'bankje', level: 4, cost: { hearts: 6 } },
-  { id: 'vogelbad', level: 4, cost: { hearts: 8 } },
-  { id: 'paddenstoelen', level: 5, cost: { hearts: 5 } },
-  { id: 'lantaarn', level: 5, cost: { hearts: 8 } },
-  { id: 'slakkenhotel', level: 6, cost: { hearts: 10 } },
-  { id: 'vogelhuisje', level: 6, cost: { hearts: 10 } },
-  { id: 'kabouter', level: 7, cost: { hearts: 9 } },
-  { id: 'krabpaal', level: 8, cost: { hearts: 14 } },
-  { id: 'kruiwagen', level: 8, cost: { hearts: 12 } },
-  { id: 'slingers', level: 9, cost: { hearts: 10 } },
-  { id: 'vijvertje', level: 9, cost: { hearts: 18 } },
-  { id: 'wolmand', level: 10, cost: { hearts: 16 } },
-  { id: 'bijenhotel', level: 10, cost: { hearts: 18 } },
-  { id: 'windgong', level: 11, cost: { hearts: 14 } },
-  { id: 'zonnewijzer', level: 12, cost: { hearts: 20 } },
-  { id: 'schommel', level: 13, cost: { hearts: 24 } },
-  { id: 'picknick', level: 14, cost: { hearts: 22 } },
-  { id: 'kattenhuisje', level: 15, cost: { hearts: 30 } },
+  { id: 'kussen', level: 3, cost: { hearts: 8 } },
+  { id: 'bloempot', level: 3, cost: { hearts: 6 } },
+  { id: 'bankje', level: 4, cost: { hearts: 14 } },
+  { id: 'vogelbad', level: 4, cost: { hearts: 18 } },
+  { id: 'paddenstoelen', level: 5, cost: { hearts: 15 } },
+  { id: 'lantaarn', level: 5, cost: { hearts: 22 } },
+  { id: 'slakkenhotel', level: 6, cost: { hearts: 28 } },
+  { id: 'vogelhuisje', level: 6, cost: { hearts: 30 } },
+  { id: 'kabouter', level: 7, cost: { hearts: 32 } },
+  { id: 'krabpaal', level: 8, cost: { hearts: 45 } },
+  { id: 'kruiwagen', level: 8, cost: { hearts: 40 } },
+  { id: 'slingers', level: 9, cost: { hearts: 38 } },
+  { id: 'vijvertje', level: 9, cost: { hearts: 60 } },
+  { id: 'wolmand', level: 10, cost: { hearts: 55 } },
+  { id: 'bijenhotel', level: 10, cost: { hearts: 65 } },
+  { id: 'windgong', level: 11, cost: { hearts: 60 } },
+  { id: 'zonnewijzer', level: 12, cost: { hearts: 80 } },
+  { id: 'schommel', level: 13, cost: { hearts: 100 } },
+  { id: 'picknick', level: 14, cost: { hearts: 110 } },
+  { id: 'kattenhuisje', level: 15, cost: { hearts: 150 } },
 ];
 export const DECOR_BY_ID = Object.fromEntries(DECOR.map((d) => [d.id, d]));
 
 // ---------------------------------------------------------------- areas
 // Scene coordinates: 1280 x 800, origin top left. plots: where a plant stands (bottom centre of its soil mound).
-// spots: places for a decoration. cats: places where a cat can sit. barrel: where the watering can refills,
+// spots: places for a decoration. cats: places where a cat can sit (a third number puts its speech
+// bubble beside the head instead of above it: -1 left, 1 right; used in the front row). barrel: where the watering can refills,
 // table: the shelling table, sign: signpost to the map. perch: places where animals turn up (in the air,
 // on the ground, in a tree). All of these are the foot point (bottom centre) of what stands there.
 // free: how many plots are open from the start; the others are bought one by one (plotCost, in order).
@@ -140,9 +141,9 @@ export const AREAS = [
     plots: [[265, 560], [415, 560], [565, 560], [715, 560], [865, 560], [1015, 560]],
     free: 3, plotCost: [{ pea: 'groen', n: 30 }, { pea: 'groen', n: 60 }, { pea: 'geel', n: 50 }],
     spots: [[450, 400], [1160, 455], [935, 755], [250, 405]],
-    cats: [[1125, 750], [640, 405], [840, 405]],
+    cats: [[1125, 750, -1], [305, 782, 1], [640, 405]],
     barrel: [95, 585], table: [215, 775], sign: [1205, 610],
-    perch: { air: [[330, 250], [900, 230]], ground: [[380, 700], [1010, 640], [160, 660]], tree: [[120, 300]] },
+    perch: { air: [[330, 250], [900, 230]], ground: [[480, 675], [1010, 640], [160, 660]], tree: [[120, 300]] },
   },
   {
     id: 'beek', level: 4, cost: { pea: 'geel', n: 60 }, moist: true, podBonus: 0, growFactor: 1, finds: 'peul',
@@ -158,7 +159,7 @@ export const AREAS = [
     plots: [[590, 590], [740, 590], [890, 590], [1040, 590]],
     free: 2, plotCost: [{ pea: 'kapu', n: 50 }, { pea: 'suiker', n: 60 }],
     spots: [[660, 410], [900, 410], [1150, 455], [965, 760]],
-    cats: [[1130, 755], [330, 745], [780, 415]],
+    cats: [[1130, 755, -1], [330, 745, -1], [780, 415]],
     barrel: [440, 605], table: null, sign: [1215, 640],
     perch: { air: [[700, 240], [1000, 220]], ground: [[520, 720], [1010, 690], [200, 690]], tree: [[250, 300], [430, 255]] },
   },
@@ -168,7 +169,7 @@ export const AREAS = [
     rows: [[0, 1, 2], [3, 4, 5]],
     free: 3, plotCost: [{ pea: 'lila', n: 50 }, { pea: 'zon', n: 60 }, { pea: 'roos', n: 60 }],
     spots: [[330, 405], [650, 400], [970, 405], [1010, 760]],
-    cats: [[1180, 765], [215, 775], [800, 410]],
+    cats: [[1180, 765, -1], [215, 775, 1], [800, 410]],
     barrel: [95, 605], table: null, sign: [1215, 615],
     perch: { air: [[420, 250], [860, 230]], ground: [[650, 700], [1100, 660], [330, 690]], tree: [[650, 470]] },
   },
@@ -196,9 +197,9 @@ export const BASE_PODS = 3;
 
 // ---------------------------------------------------------------- levels
 // Experience needed to go from level n to n + 1 (index 0 = level 1). Level 20 is the last.
-export const LEVEL_XP = [12, 20, 30, 42, 56, 72, 90, 110, 132, 156, 182, 210, 240, 272, 306, 342, 380, 420, 462];
+export const LEVEL_XP = [30, 70, 120, 180, 260, 360, 480, 620, 780, 960, 1160, 1380, 1620, 1880, 2160, 2460, 2780, 3120, 3480];
 export const MAX_LEVEL = LEVEL_XP.length + 1;
-export const XP = { harvest: 2, pod: 1, order: 5, discover: 25, critterNew: 10, critter: 1, friend: 10, quest: 8, pet: 0 };
+export const XP = { harvest: 2, pod: 1, order: 5, discover: 40, critterNew: 15, critter: 1, friend: 20, quest: 10, pet: 0 };
 
 // ---------------------------------------------------------------- day, weather
 export const DAY_LENGTH = 480; // seconds for one full day

@@ -71,7 +71,69 @@ what can be seen.
 - Installable PWA, works offline (service worker caches every file), hosted on GitHub Pages.
 - Progress lives in localStorage on the tablet. Plants keep growing while the game is closed.
 - Tablet landscape.
+- Style A, watercolour ("Aquarel"), chosen from the three mockups in `styles/`.
+- Languages: Dutch and Hungarian (`js/text/nl.js`, `js/text/hu.js`), chosen on the title screen.
+- Made for a slow tablet: the watercolour look is painted once, on the desk, into ready-made pictures.
+  The game itself never runs an SVG filter; it only moves pictures (transform and opacity) and the rules
+  tick four times a second.
+- No fail states: nothing dies, a known pea can always be planted (the seed box gives one for free),
+  cats wait for ever.
+
+## How the pictures are made
+
+1. Each picture is SVG markup in `art/<module>.js`, using the brushes in `art/wc.js`.
+   `dev/ART-GUIDE.md` is the contract: ids, sizes, anchor points, what each picture must show.
+2. `node dev/bake.mjs <module> [ids]` paints them with headless Chrome into `img/<module>/<id>.webp`
+   (1.5x size) and writes `js/gen/<module>.js` (size and anchor of every picture). Never edit `js/gen`.
+3. Look at a module before baking: open `dev/bake.html?mod=<module>&preview` (`=paper` or `=night` for
+   another backdrop, `&only=id,prefix*`, `&zoom=2`).
+
+Modules: `bg1` `bg2` (backgrounds, table, map), `plants`, `peas`, `cats`, `critters`, `decor`, `ui`.
+Traps the painters ran into: `.pen` and `.pap` set their colours in CSS, so override with an inline
+`style`, not attributes; a lone straight line with a wash filter can vanish (use a filled shape);
+see-through paint bakes fainter than written.
+
+## Code map
+
+| File | What it does |
+|---|---|
+| `js/core/data.js` | All tables: peas, crossings, cats, animals, decorations, places and their coordinates, levels, stickers |
+| `js/core/sim.js` | The rules, no browser code: `Sim` changes the saved state and emits events |
+| `js/main.js` | Start-up, title screen, the clock, and what happens on each event (sounds, cards, toasts) |
+| `js/scene.js` | The garden on screen: plots, cats, animals, decorations, sky, day and night, rain |
+| `js/hud.js` | Counters, buttons, the task card |
+| `js/panels.js` | Seed box, cat and order panels, stall, book, tasks, settings, map, celebration cards |
+| `js/shell.js` | The shelling table |
+| `js/fx.js` | Flying peas, sparkles, toasts, the pointing hand |
+| `js/audio.js` | All sounds and the music, synthesised (no sound files) |
+| `js/sprites.js`, `js/gen/` | Picture lookup |
+| `js/store.js`, `js/i18n.js`, `js/text/` | Saving (localStorage key `erwtjes.save.v1`), languages |
+| `sw.js`, `sw-files.js` | Offline: every file is stored on the first visit |
+
+## Checking and publishing
+
+- `node dev/test-core.mjs [minutes] [seed]`: checks the tables and rules, then a robot plays and prints
+  the pacing (when each level, pea and friendship arrives).
+- `node dev/cdp.mjs dev/tests/<name>.json`: plays the real game in headless Chrome and saves screenshots
+  in `dev/shots/`. `first` and `flow` (first minutes), `early` (Hungarian, cards), `late` (all places,
+  stall, map, night, rain), `audio`. Add `?debug` to the address for the `EW` object (`EW.fast(60)`).
+- `offline`: start `node dev/serve.mjs`, then run the `offline` test: it stores the game, switches the
+  server off and reloads. Stop the server with `http://localhost:8377/__quit`.
+- **Before every publish run `node dev/filelist.mjs`.** It rewrites `sw-files.js` (file list and
+  version); without it installed tablets keep the old game.
+- Icons: `sh dev/shot.sh "dev/icon.html?size=512" icons/icon-512.png 512 512` (also 192, and
+  `&maskable=1`).
+- Hosting: GitHub Pages from the `main` branch.
 
 ## Status
 
-Style mockups in `styles/` (three candidates, open `styles/index.html`). Game not started yet.
+Playable from first seed to the last sticker. Robot pacing: first steps done in about 3 minutes,
+level 5 at 5, level 10 at about 28, all four places by 30, all 16 peas at 47 minutes (the robot knows
+the recipes, a child has to find them), level 20 and all ten cats as best friends after about six
+hours of play.
+
+Not checked yet: sound by ear on the tablet, the Hungarian wording by a native reader, speed on the
+real tablet.
+
+Ideas kept for later: more things to spend hearts and peas on late in the game (leftovers pile up),
+seasons, a photo mode, cats visiting each other.
