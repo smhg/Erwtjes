@@ -1,0 +1,16 @@
+{
+  "url": "https://smhg.github.io/Erwtjes/?debug",
+  "size": [1280, 800],
+  "steps": [
+    { "until": "window.EW_READY === true", "timeout": 60000 },
+    { "until": "navigator.serviceWorker.controller !== null", "timeout": 60000 },
+    { "eval": "caches.keys().then(async (ks) => JSON.stringify({ stores: ks, files: (await (await caches.open(ks[0])).keys()).length }))", "log": "cache" },
+    { "eval": "fetch('manifest.webmanifest').then((r) => r.json()).then((m) => m.name + ' ' + m.display + ' ' + m.orientation)", "log": "manifest" },
+    { "clickSel": "#btn-play" },
+    { "wait": 1200 },
+    { "click": [265, 520] },
+    { "wait": 800 },
+    { "shot": "live.png" },
+    { "eval": "JSON.stringify({ missing: [...document.querySelectorAll('.missing')].length, imgs: [...document.images].filter((i) => !i.naturalWidth).length, plot: EW.state.areas.plek.plots[0].v })", "log": "state" }
+  ]
+}

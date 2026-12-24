@@ -116,7 +116,8 @@ see-through paint bakes fainter than written.
   the pacing (when each level, pea and friendship arrives).
 - `node dev/cdp.mjs dev/tests/<name>.json`: plays the real game in headless Chrome and saves screenshots
   in `dev/shots/`. `first` and `flow` (first minutes), `early` (Hungarian, cards), `late` (all places,
-  stall, map, night, rain), `audio`. Add `?debug` to the address for the `EW` object (`EW.fast(60)`).
+  stall, map, night, rain), `misc` (crossing, wonder pea, locked map), `audio`, and `live` (the
+  published site: loads, stores itself for offline use). Add `?debug` to the address for the `EW` object (`EW.fast(60)`).
 - `offline`: start `node dev/serve.mjs`, then run the `offline` test: it stores the game, switches the
   server off and reloads. Stop the server with `http://localhost:8377/__quit`.
 - **Before every publish run `node dev/filelist.mjs`.** It rewrites `sw-files.js` (file list and
