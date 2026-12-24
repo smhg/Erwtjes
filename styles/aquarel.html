@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erwtjes · Stijl A · Aquarel</title>
+<style>
+  @font-face { font-family: "Caveat"; src: url("../fonts/Caveat.ttf") format("truetype"); font-weight: 400 700; }
+  @font-face { font-family: "Patrick Hand"; src: url("../fonts/PatrickHand.ttf") format("truetype"); }
+  html, body { margin: 0; height: 100%; background: #f6eedd; overflow: hidden; }
+  svg { display: block; width: 100vw; height: 100vh; }
+
+  /* watercolour washes: wobbly edge, pigment pooling at the rim, granulation */
+  .xl { filter: url(#washXL); }
+  .w  { filter: url(#wash); }
+  .ws { filter: url(#washS); }
+  .wl { filter: url(#washL); }
+  .pen { filter: url(#pencil); fill: none; stroke: #6f5646; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .62; }
+  .vine { filter: url(#pencil); fill: none; stroke: #7da25c; stroke-width: 3.2; stroke-linecap: round; }
+  .tend { filter: url(#pencil); fill: none; stroke: #8fb36b; stroke-width: 1.5; stroke-linecap: round; }
+  .soft { filter: url(#soft); }
+  .pap  { fill: #f8f0df; stroke: #f8f0df; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+  .ink  { fill: #5a4636; }
+  .num  { font-family: "Caveat", cursive; font-weight: 700; fill: #5a4636; }
+  .txt  { font-family: "Patrick Hand", "Caveat", cursive; fill: #6b5444; }
+
+  /* calm motion, only on unfiltered elements, transform/opacity only */
+  @keyframes twinkle { 0%, 100% { opacity: .35; } 50% { opacity: .95; } }
+  @keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(7px, -9px); } }
+  @keyframes snooze { 0%, 100% { opacity: .25; transform: translate(0, 0); } 50% { opacity: .8; transform: translate(3px, -5px); } }
+  .spark { animation: twinkle 4.5s ease-in-out infinite; }
+  .spark.b { animation-delay: -1.5s; } .spark.c { animation-delay: -3s; }
+  .fly { animation: drift 7s ease-in-out infinite; }
+  .zzz { animation: snooze 5s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .spark, .fly, .zzz { animation: none; } }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- medium wash -->
+  <filter id="wash" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="0.6" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="4" result="b"/>
+    <feComponentTransfer in="b" result="inner"><feFuncA type="linear" slope="2.4" intercept="-1.3"/></feComponentTransfer>
+    <feColorMatrix in="d" type="saturate" values="1.35" result="sat"/>
+    <feComponentTransfer in="sat" result="dark"><feFuncR type="linear" slope=".8"/><feFuncG type="linear" slope=".8"/><feFuncB type="linear" slope=".8"/></feComponentTransfer>
+    <feComposite in="dark" in2="inner" operator="out" result="edge"/>
+    <feComposite in="d" in2="inner" operator="in" result="mid"/>
+    <feMerge result="m"><feMergeNode in="edge"/><feMergeNode in="mid"/></feMerge>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 2.4 0 -0.7" result="bl"/>
+    <feComposite in="m" in2="bl" operator="arithmetic" k1=".3" k2=".74" k3="0" k4="0" result="m2"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="3" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.2 0 0 0 -0.6" result="gr"/>
+    <feComposite in="m2" in2="gr" operator="arithmetic" k1=".12" k2=".9" k3="0" k4="0"/>
+  </filter>
+  <!-- foliage: loose, blotchy edges so round dabs stop looking like circles -->
+  <filter id="washL" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="3" seed="31" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="0.8" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="5" result="b"/>
+    <feComponentTransfer in="b" result="inner"><feFuncA type="linear" slope="2.4" intercept="-1.3"/></feComponentTransfer>
+    <feColorMatrix in="d" type="saturate" values="1.35" result="sat"/>
+    <feComponentTransfer in="sat" result="dark"><feFuncR type="linear" slope=".8"/><feFuncG type="linear" slope=".8"/><feFuncB type="linear" slope=".8"/></feComponentTransfer>
+    <feComposite in="dark" in2="inner" operator="out" result="edge"/>
+    <feComposite in="d" in2="inner" operator="in" result="mid"/>
+    <feMerge result="m"><feMergeNode in="edge"/><feMergeNode in="mid"/></feMerge>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 2.8 0 -0.9" result="bl"/>
+    <feComposite in="m" in2="bl" operator="arithmetic" k1=".42" k2=".64" k3="0" k4="0"/>
+  </filter>
+  <!-- small shapes: tighter wobble and rim -->
+  <filter id="washS" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="0.45" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="1.8" result="b"/>
+    <feComponentTransfer in="b" result="inner"><feFuncA type="linear" slope="2.4" intercept="-1.3"/></feComponentTransfer>
+    <feColorMatrix in="d" type="saturate" values="1.3" result="sat"/>
+    <feComponentTransfer in="sat" result="dark"><feFuncR type="linear" slope=".8"/><feFuncG type="linear" slope=".8"/><feFuncB type="linear" slope=".8"/></feComponentTransfer>
+    <feComposite in="dark" in2="inner" operator="out" result="edge"/>
+    <feComposite in="d" in2="inner" operator="in" result="mid"/>
+    <feMerge result="m"><feMergeNode in="edge"/><feMergeNode in="mid"/></feMerge>
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="3" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.2 0 0 0 -0.6" result="gr"/>
+    <feComposite in="m" in2="gr" operator="arithmetic" k1=".1" k2=".92" k3="0" k4="0"/>
+  </filter>
+  <!-- big background washes: loose edges, big blooms -->
+  <filter id="washXL" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="21" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="1.2" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="7" result="b"/>
+    <feComponentTransfer in="b" result="inner"><feFuncA type="linear" slope="2.4" intercept="-1.3"/></feComponentTransfer>
+    <feColorMatrix in="d" type="saturate" values="1.3" result="sat"/>
+    <feComponentTransfer in="sat" result="dark"><feFuncR type="linear" slope=".86"/><feFuncG type="linear" slope=".86"/><feFuncB type="linear" slope=".86"/></feComponentTransfer>
+    <feComposite in="dark" in2="inner" operator="out" result="edge"/>
+    <feComposite in="d" in2="inner" operator="in" result="mid"/>
+    <feMerge result="m"><feMergeNode in="edge"/><feMergeNode in="mid"/></feMerge>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 2.6 0 -0.8" result="bl"/>
+    <feComposite in="m" in2="bl" operator="arithmetic" k1=".34" k2=".7" k3="0" k4="0" result="m2"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.2 0 0 0 -0.6" result="gr"/>
+    <feComposite in="m2" in2="gr" operator="arithmetic" k1=".1" k2=".92" k3="0" k4="0"/>
+  </filter>
+  <filter id="pencil" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="11" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+  <!-- paper: fine grain + soft mottling, laid over everything -->
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="2" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 .42  0 0 0 0 .34  0 0 0 0 .24  1.5 0 0 0 -0.52"/>
+  </filter>
+  <filter id="mottle" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="3" seed="14" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .3  1.2 0 0 0 -0.5"/>
+  </filter>
+
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#aecfda"/><stop offset=".6" stop-color="#cfe1dc"/><stop offset="1" stop-color="#efe7cb"/>
+  </linearGradient>
+  <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#d6dea8"/><stop offset=".45" stop-color="#bfd093"/><stop offset="1" stop-color="#a3be7d"/>
+  </linearGradient>
+
+  <!-- parts -->
+  <g id="lp">
+    <ellipse class="ws" cx="-11" cy="-7" rx="11" ry="7.5" transform="rotate(-25 -11 -7)"/>
+    <ellipse class="ws" cx="11" cy="-7" rx="11" ry="7.5" transform="rotate(25 11 -7)"/>
+  </g>
+  <g id="trellis">
+    <g class="ws" fill="none" stroke="#b89a76" stroke-width="6" stroke-linecap="round">
+      <path d="M-46 6 L7 -210"/><path d="M46 6 L-7 -208"/><path d="M1 10 L-1 -216"/>
+    </g>
+    <g class="pen" stroke="#a5855f" opacity=".8">
+      <path d="M-31 -62 C -12 -58 14 -58 31 -64"/><path d="M-15 -130 C -6 -127 8 -127 16 -132"/>
+      <path d="M-9 -190 C -3 -186 5 -186 9 -191 M-9 -196 C -3 -192 5 -192 9 -197"/>
+    </g>
+  </g>
+  <g id="flower">
+    <path class="ws" fill="#f4e3e4" d="M0 0 C -17 -4 -19 -23 -7 -25 C -2 -26 0 -22 0 -20 C 0 -22 2 -26 7 -25 C 19 -23 17 -4 0 0Z"/>
+    <ellipse class="ws" fill="#d9979f" cx="0" cy="-8" rx="5.5" ry="6.5"/>
+    <path fill="#8fb36b" d="M-4 1 C -2 -3 2 -3 4 1 C 2 4 -2 4 -4 1Z"/>
+  </g>
+  <g id="pod">
+    <path class="ws" fill="#a6ca68" d="M0 0 C 8 4 10 12 9 16 C 12 20 12 26 9 30 C 11 35 9 43 3 52 C -2 45 -5 36 -5 30 C -8 26 -8 20 -5 16 C -7 10 -4 4 0 0Z"/>
+    <g fill="#d2e59c" opacity=".85"><circle cx="2" cy="11" r="4"/><circle cx="2.4" cy="23" r="4.6"/><circle cx="2.2" cy="35" r="4"/></g>
+    <path fill="#7da25c" d="M-3 1 C -1 -5 1 -5 3 1 C 1 3 -1 3 -3 1Z"/>
+    <path class="pen" stroke="#5f7d45" stroke-width="1" opacity=".55" d="M0 0 C 8 4 10 12 9 16 C 12 20 12 26 9 30 C 11 35 9 43 3 52 C -2 45 -5 36 -5 30 C -8 26 -8 20 -5 16 C -7 10 -4 4 0 0Z"/>
+  </g>
+  <g id="pea"><circle class="ws" fill="#a1c666" r="6.5"/><circle fill="#e3efbb" cx="-2" cy="-2.2" r="1.8" opacity=".9"/></g>
+  <path id="star" d="M0 -10 Q1.6 -1.6 10 0 Q1.6 1.6 0 10 Q-1.6 1.6 -10 0 Q-1.6 -1.6 0 -10Z"/>
+  <g id="tuft" fill="none" stroke="#7d9d5c" stroke-width="2.2" stroke-linecap="round" opacity=".8">
+    <path d="M0 0 q-4 -10 -8 -14 M0 0 q0 -12 1 -19 M0 0 q4 -9 9 -12"/>
+  </g>
+  <g id="daisy"><path d="M0 0 q-1 8 0 14" fill="none" stroke="#7d9d5c" stroke-width="1.6"/><circle class="ws" fill="#fbf5e6" r="6"/><circle fill="#e2b85a" r="2.3"/></g>
+  <g id="pinkfl"><path d="M0 0 q1 8 0 13" fill="none" stroke="#7d9d5c" stroke-width="1.6"/><circle class="ws" fill="#dc9aa3" r="5"/><circle fill="#f6dcd6" r="1.6"/></g>
+  <g id="bluefl"><path d="M0 0 q-1 6 0 10" fill="none" stroke="#7d9d5c" stroke-width="1.4"/><circle class="ws" fill="#9cb7d4" r="4.2"/><circle fill="#f3e6b0" r="1.3"/></g>
+  <g id="mush">
+    <path class="ws" fill="#f3e6cf" d="M-5 -2 C -6 10 -8 17 -7 19 C -3 22 3 22 7 19 C 8 15 6 8 5 -2Z"/>
+    <path class="ws" fill="#cd776d" d="M-18 0 C -18 -21 18 -21 18 0 C 9 4 -9 4 -18 0Z"/>
+    <g fill="#f8efdf"><circle cx="-8" cy="-7" r="2.6"/><circle cx="2" cy="-11" r="3"/><circle cx="10" cy="-5" r="2.2"/></g>
+  </g>
+  <g id="frond">
+    <g class="ws">
+      <path d="M-1.6 0 L1.6 0 L.6 -104 L-.6 -104Z"/>
+      <ellipse cx="-13" cy="-18" rx="13" ry="4.4" transform="rotate(22 -13 -18)"/><ellipse cx="13" cy="-18" rx="13" ry="4.4" transform="rotate(-22 13 -18)"/>
+      <ellipse cx="-12" cy="-33" rx="12" ry="4.2" transform="rotate(22 -12 -33)"/><ellipse cx="12" cy="-33" rx="12" ry="4.2" transform="rotate(-22 12 -33)"/>
+      <ellipse cx="-10.5" cy="-48" rx="10.5" ry="3.9" transform="rotate(22 -10.5 -48)"/><ellipse cx="10.5" cy="-48" rx="10.5" ry="3.9" transform="rotate(-22 10.5 -48)"/>
+      <ellipse cx="-8.5" cy="-62" rx="8.5" ry="3.5" transform="rotate(22 -8.5 -62)"/><ellipse cx="8.5" cy="-62" rx="8.5" ry="3.5" transform="rotate(-22 8.5 -62)"/>
+      <ellipse cx="-6.5" cy="-75" rx="6.5" ry="3" transform="rotate(22 -6.5 -75)"/><ellipse cx="6.5" cy="-75" rx="6.5" ry="3" transform="rotate(-22 6.5 -75)"/>
+      <ellipse cx="-4.5" cy="-87" rx="4.5" ry="2.4" transform="rotate(22 -4.5 -87)"/><ellipse cx="4.5" cy="-87" rx="4.5" ry="2.4" transform="rotate(-22 4.5 -87)"/>
+      <ellipse cx="0" cy="-100" rx="2.4" ry="5"/>
+    </g>
+  </g>
+
+  <!-- sitting cat silhouette parts (reused for the white paper halo underneath) -->
+  <path id="cBody" d="M-46 -4 C -58 -40 -44 -92 -8 -100 C 30 -104 58 -66 60 -28 C 61 -10 52 0 34 2 L -34 2 C -42 2 -45 0 -46 -4Z"/>
+  <path id="cHead" d="M-74 -138 C -76 -172 -47 -191 -12 -191 C 23 -191 52 -172 50 -138 C 49 -107 21 -93 -12 -93 C -45 -93 -73 -107 -74 -138Z"/>
+  <path id="cEarL" d="M-69 -158 C -73 -184 -68 -205 -61 -213 C -48 -207 -33 -196 -24 -185Z"/>
+  <path id="cEarR" d="M0 -187 C 11 -199 28 -211 41 -214 C 48 -201 48 -180 44 -158Z"/>
+  <path id="cTail" d="M44 -14 C 78 -10 100 -44 88 -76 C 82 -93 62 -91 66 -75" fill="none" stroke-width="15" stroke-linecap="round"/>
+  <!-- luggage tag -->
+  <path id="tag" d="M24 0 L150 0 Q158 0 158 8 L158 44 Q158 52 150 52 L24 52 L0 26Z"/>
+</defs>
+
+<!-- ============ paper ============ -->
+<rect width="1280" height="800" fill="#f6eedd"/>
+
+<!-- ============ sky ============ -->
+<path class="xl" fill="url(#sky)" d="M24 34 C 220 18 420 30 640 24 C 860 18 1080 30 1258 26 L1262 380 L20 380Z"/>
+<circle class="soft" cx="925" cy="170" r="58" fill="#f6e2a3" opacity=".75"/>
+<circle class="w" cx="925" cy="170" r="30" fill="#f1d282" opacity=".85"/>
+<g class="soft" fill="#f9f2e3" opacity=".95">
+  <ellipse cx="350" cy="165" rx="78" ry="20"/><ellipse cx="318" cy="150" rx="40" ry="19"/><ellipse cx="380" cy="146" rx="34" ry="17"/>
+  <ellipse cx="1040" cy="232" rx="60" ry="15"/><ellipse cx="1062" cy="220" rx="30" ry="14"/>
+  <ellipse cx="610" cy="215" rx="46" ry="12"/>
+</g>
+
+<!-- ============ forest edge ============ -->
+<g class="wl" fill="#bbd1c8" opacity=".9">
+  <circle cx="40" cy="300" r="46"/><circle cx="105" cy="285" r="50"/><circle cx="175" cy="300" r="44"/><circle cx="240" cy="280" r="52"/>
+  <circle cx="310" cy="298" r="42"/><circle cx="372" cy="286" r="48"/><circle cx="440" cy="300" r="44"/><circle cx="505" cy="282" r="50"/>
+  <circle cx="575" cy="300" r="40"/><circle cx="640" cy="290" r="46"/><circle cx="705" cy="302" r="42"/><circle cx="770" cy="284" r="50"/>
+  <circle cx="838" cy="300" r="44"/><circle cx="900" cy="286" r="48"/><circle cx="968" cy="300" r="42"/><circle cx="1030" cy="280" r="52"/>
+  <circle cx="1100" cy="298" r="44"/><circle cx="1165" cy="284" r="50"/><circle cx="1235" cy="300" r="46"/>
+  <rect x="22" y="300" width="1236" height="64"/>
+</g>
+<path class="w" fill="#86ab9c" opacity=".85" d="M266 356 L290 258 L314 356Z"/>
+<path class="w" fill="#86ab9c" opacity=".85" d="M1036 356 L1062 246 L1088 356Z"/>
+<path class="w" fill="#93b5a4" opacity=".8" d="M612 356 L632 286 L652 356Z"/>
+<path class="w" fill="#93b5a4" opacity=".8" d="M452 356 L468 300 L486 356Z"/>
+<g class="wl" fill="#a2c19c" opacity=".92">
+  <circle cx="190" cy="326" r="36"/><circle cx="344" cy="336" r="30"/><circle cx="408" cy="328" r="34"/><circle cx="550" cy="338" r="27"/>
+  <circle cx="722" cy="334" r="31"/><circle cx="800" cy="340" r="24"/><circle cx="886" cy="330" r="34"/><circle cx="962" cy="338" r="27"/>
+  <circle cx="1128" cy="326" r="36"/>
+  <rect x="22" y="340" width="1236" height="34"/>
+</g>
+<g class="pen" stroke="#8a7460" opacity=".5">
+  <path d="M190 350 L190 372"/><path d="M408 350 L409 372"/><path d="M722 352 L722 372"/><path d="M886 350 L887 372"/><path d="M1128 350 L1128 372"/>
+</g>
+
+<!-- ============ ground ============ -->
+<path class="xl" fill="url(#ground)" d="M18 362 C 200 348 400 360 640 354 C 880 348 1080 360 1262 356 L1264 786 L16 786Z"/>
+<ellipse class="xl" cx="640" cy="565" rx="430" ry="105" fill="#e9e6b4" opacity=".55"/>
+<ellipse class="xl" cx="110" cy="770" rx="270" ry="80" fill="#87a868" opacity=".4"/>
+<ellipse class="xl" cx="1190" cy="775" rx="250" ry="75" fill="#87a868" opacity=".4"/>
+<ellipse class="xl" cx="640" cy="405" rx="330" ry="26" fill="#a9c387" opacity=".4"/>
+<!-- blotchy wet-in-wet patches so the meadow is not one flat wash -->
+<g class="wl" fill="#8eae6c" opacity=".3">
+  <ellipse cx="470" cy="676" rx="120" ry="26"/><ellipse cx="1010" cy="606" rx="90" ry="20"/><ellipse cx="180" cy="470" rx="110" ry="22"/>
+  <ellipse cx="1120" cy="450" rx="100" ry="20"/><ellipse cx="760" cy="720" rx="130" ry="24"/>
+</g>
+<g class="wl" fill="#e6cf8e" opacity=".3"><ellipse cx="900" cy="700" rx="110" ry="40"/><ellipse cx="560" cy="440" rx="120" ry="18"/></g>
+<!-- cast shadows: bed, trees -->
+<ellipse class="soft" cx="646" cy="604" rx="390" ry="16" fill="#5f7f52" opacity=".3"/>
+<ellipse class="soft" cx="96" cy="660" rx="110" ry="16" fill="#5f7f52" opacity=".35"/>
+<ellipse class="soft" cx="1226" cy="668" rx="60" ry="10" fill="#5f7f52" opacity=".3"/>
+
+<!-- ============ big tree left ============ -->
+<path class="w" fill="#b7a089" d="M24 652 C 48 600 52 520 56 440 C 58 360 54 280 58 180 L114 180 C 110 280 114 360 114 440 C 116 520 126 600 152 652 C 112 664 58 664 24 652Z"/>
+<path class="w" fill="#93806c" opacity=".45" d="M92 190 C 96 300 98 420 102 520 C 106 580 118 620 140 648 C 122 654 104 656 92 654 C 96 560 90 380 92 190Z"/>
+<ellipse class="ws" cx="80" cy="415" rx="10" ry="14" fill="#7c6858"/>
+<g class="pen" opacity=".45">
+  <path d="M68 250 C 66 290 70 330 67 370"/><path d="M96 280 C 98 320 94 350 97 390"/><path d="M70 470 C 68 510 66 550 58 600"/>
+  <path d="M100 470 C 102 520 108 570 120 615"/><path d="M84 500 C 84 540 86 570 88 610"/>
+</g>
+<g class="wl" fill="#8fae74" opacity=".95">
+  <circle cx="44" cy="118" r="88"/><circle cx="146" cy="84" r="76"/><circle cx="232" cy="132" r="62"/><circle cx="118" cy="188" r="70"/><circle cx="30" cy="226" r="56"/>
+  <circle cx="276" cy="176" r="26"/><circle cx="196" cy="214" r="30"/>
+</g>
+<g class="wl" fill="#6f9562" opacity=".5">
+  <ellipse cx="64" cy="170" rx="58" ry="40"/><ellipse cx="184" cy="170" rx="50" ry="32"/><ellipse cx="122" cy="84" rx="46" ry="30"/><ellipse cx="30" cy="250" rx="40" ry="26"/>
+</g>
+<g class="wl" fill="#c3d494" opacity=".75">
+  <ellipse cx="206" cy="86" rx="30" ry="18"/><ellipse cx="74" cy="56" rx="30" ry="16"/><ellipse cx="250" cy="140" rx="22" ry="14"/><ellipse cx="140" cy="140" rx="26" ry="14"/>
+</g>
+
+<!-- ============ birch right ============ -->
+<path class="pap" d="M1198 662 C 1204 560 1202 430 1206 300 L1206 150 L1236 150 C 1238 300 1238 430 1242 560 C 1244 600 1248 640 1252 662Z"/>
+<path class="w" fill="#f0e7d4" d="M1198 662 C 1204 560 1202 430 1206 300 L1206 150 L1236 150 C 1238 300 1238 430 1242 560 C 1244 600 1248 640 1252 662 C 1232 670 1212 670 1198 662Z"/>
+<path class="w" fill="#b9c4c8" opacity=".5" d="M1226 150 L1236 150 C 1238 300 1238 430 1242 560 C 1244 600 1248 640 1252 662 L1236 664 C 1232 500 1230 320 1226 150Z"/>
+<g class="ws" fill="#7f776d" opacity=".75">
+  <path d="M1206 330 q10 -3 16 1 q-8 4 -16 -1Z"/><path d="M1222 410 q9 -3 15 1 q-8 4 -15 -1Z"/><path d="M1204 480 q12 -3 18 1 q-9 5 -18 -1Z"/>
+  <path d="M1218 560 q10 -3 20 1 q-10 5 -20 -1Z"/><path d="M1206 250 q8 -3 14 1 q-7 4 -14 -1Z"/><path d="M1204 610 q12 -3 20 1 q-10 5 -20 -1Z"/>
+</g>
+<g class="wl" fill="#a9c27c" opacity=".95">
+  <circle cx="1172" cy="104" r="80"/><circle cx="1250" cy="176" r="72"/><circle cx="1092" cy="74" r="54"/><circle cx="1240" cy="52" r="66"/>
+  <circle cx="1060" cy="128" r="24"/><circle cx="1150" cy="196" r="28"/>
+</g>
+<g class="wl" fill="#84a868" opacity=".5">
+  <ellipse cx="1210" cy="150" rx="54" ry="34"/><ellipse cx="1128" cy="74" rx="40" ry="26"/><ellipse cx="1252" cy="230" rx="34" ry="22"/>
+</g>
+<g class="wl" fill="#d5e0a2" opacity=".75">
+  <ellipse cx="1126" cy="124" rx="28" ry="15"/><ellipse cx="1190" cy="46" rx="30" ry="15"/><ellipse cx="1236" cy="110" rx="22" ry="13"/>
+</g>
+
+<!-- grass tufts & flowers behind the bed -->
+<use href="#tuft" x="205" y="470"/><use href="#tuft" x="330" y="452"/><use href="#tuft" x="600" y="440" transform="translate(0 0)"/>
+<use href="#tuft" x="880" y="452"/><use href="#tuft" x="1010" y="476"/><use href="#tuft" x="1150" y="440"/><use href="#tuft" x="470" y="432"/>
+<use href="#bluefl" x="232" y="452"/><use href="#bluefl" x="246" y="460"/><use href="#bluefl" x="224" y="464"/>
+<use href="#pinkfl" x="1120" y="470"/><use href="#pinkfl" x="1136" y="480"/>
+<use href="#daisy" x="760" y="432"/><use href="#daisy" x="742" y="440"/>
+
+<!-- ============ sleeping cat (left, under the tree) ============ -->
+<g transform="translate(196 600) scale(1.12)">
+  <ellipse cx="0" cy="2" rx="62" ry="9" fill="#6f8a5c" opacity=".3" class="soft"/>
+  <g class="pap"><ellipse cx="6" cy="-22" rx="52" ry="25"/><circle cx="-34" cy="-22" r="23"/></g>
+  <ellipse class="w" cx="6" cy="-22" rx="52" ry="25" fill="#a9aeb3"/>
+  <path class="ws" fill="#8f959c" opacity=".7" d="M10 -45 q6 8 4 16 M26 -43 q6 8 4 16 M42 -36 q4 6 2 12" stroke="#8f959c" stroke-width="5" stroke-linecap="round"/>
+  <path class="ws" d="M50 -12 C 60 8 16 8 -12 0" fill="none" stroke="#979da4" stroke-width="12" stroke-linecap="round"/>
+  <path class="ws" fill="#a9aeb3" d="M-55 -30 C -58 -44 -54 -52 -50 -54 C -44 -50 -38 -45 -35 -40Z"/>
+  <path class="ws" fill="#a9aeb3" d="M-30 -42 C -26 -50 -18 -56 -12 -56 C -10 -48 -12 -38 -15 -32Z"/>
+  <circle class="w" cx="-34" cy="-22" r="23" fill="#b3b8bd"/>
+  <ellipse class="ws" cx="-37" cy="-13" rx="12" ry="8" fill="#f5ecdc"/>
+  <g class="pen" opacity=".8" stroke="#55463c" stroke-width="1.6"><path d="M-50 -23 q4 4 8 0"/><path d="M-33 -24 q4 4 8 0"/><path d="M-41 -12 q2 3 4 0 q2 3 4 0"/></g>
+  <path fill="#d8898a" d="M-39.500 -16 L-34.500 -16 L-37 -13Z"/>
+  <circle cx="-52" cy="-15" r="5" fill="#e9a5a0" opacity=".5"/><circle cx="-21" cy="-16" r="5" fill="#e9a5a0" opacity=".5"/>
+  <text class="num zzz" x="-14" y="-62" font-size="22" opacity=".6">z</text><text class="num zzz" x="0" y="-78" font-size="16" opacity=".5" style="animation-delay:-1.6s">z</text>
+</g>
+
+<!-- ============ pea bed ============ -->
+<path class="pap" d="M262 548 C 262 520 320 508 420 506 C 560 502 760 502 880 506 C 980 508 1030 522 1030 548 C 1030 578 960 590 860 592 C 700 596 520 596 400 592 C 310 590 262 576 262 548Z"/>
+<path class="w" fill="#b48d70" d="M262 548 C 262 520 320 508 420 506 C 560 502 760 502 880 506 C 980 508 1030 522 1030 548 C 1030 578 960 590 860 592 C 700 596 520 596 400 592 C 310 590 262 576 262 548Z"/>
+<g class="w" fill="#93705a" opacity=".6">
+  <ellipse cx="345" cy="544" rx="56" ry="16"/><ellipse cx="495" cy="544" rx="56" ry="16"/><ellipse cx="645" cy="544" rx="64" ry="17"/>
+  <ellipse cx="795" cy="544" rx="64" ry="17"/><ellipse cx="945" cy="544" rx="64" ry="17"/>
+</g>
+
+<!-- stage 1: seed just planted -->
+<g transform="translate(345 540) scale(1.25) translate(-345 -540)">
+<path class="ws" fill="#8a6650" d="M312 540 C 318 522 334 516 346 516 C 358 516 372 522 378 540 C 360 546 330 546 312 540Z"/>
+<ellipse cx="346" cy="521" rx="10" ry="4.5" fill="#6f5040" opacity=".7"/>
+<g transform="translate(346 518)"><circle class="ws" r="7.5" fill="#d9d79a"/><circle cx="-2.3" cy="-2.5" r="2" fill="#f6f1cf"/></g>
+<g transform="translate(386 540) rotate(6)">
+  <path class="ws" fill="#c7a67c" d="M-2.500 0 L2.500 0 L2 -30 L-2 -30Z"/>
+  <rect class="ws" x="-15" y="-52" width="30" height="24" rx="4" fill="#f8f0df"/>
+  <rect class="pen" x="-15" y="-52" width="30" height="24" rx="4"/>
+  <circle cx="0" cy="-40" r="5" fill="#a1c666"/>
+</g>
+</g>
+
+<!-- stage 2: sprout -->
+<g transform="translate(495 534) scale(1.3) translate(-495 -534)">
+<path class="vine" d="M495 534 C 492 516 499 504 495 486"/>
+<use href="#lp" fill="#93b76c" transform="translate(495 488) scale(1.05)"/>
+<use href="#lp" fill="#a5c47c" transform="translate(494 510) scale(.62)"/>
+<path class="tend" d="M495 487 c 1 -12 12 -13 10 -4 c -1 5 -7 3 -5 -1"/>
+</g>
+
+<!-- stage 3: young vine on trellis -->
+<g transform="translate(645 534) scale(1.25) translate(-645 -534)">
+<use href="#trellis" x="645" y="532"/>
+<path class="vine" d="M645 534 C 628 506 664 490 648 462 C 636 440 660 424 650 400"/>
+<use href="#lp" fill="#8fb36b" transform="translate(640 512) rotate(-12)"/>
+<use href="#lp" fill="#a3c07a" transform="translate(654 484) rotate(10) scale(.95)"/>
+<use href="#lp" fill="#8fb36b" transform="translate(645 456) rotate(-8) scale(.9)"/>
+<use href="#lp" fill="#a3c07a" transform="translate(653 428) rotate(8) scale(.82)"/>
+<use href="#lp" fill="#93b76c" transform="translate(650 402) scale(.7)"/>
+<path class="tend" d="M651 400 c 0 -12 12 -14 11 -5 c -1 5 -7 4 -5 -1"/>
+<path class="tend" d="M654 484 c 10 -4 18 2 13 7 c -4 3 -7 -2 -3 -4"/>
+<path class="tend" d="M640 456 c -10 -4 -16 2 -12 7 c 4 3 7 -2 3 -4"/>
+<!-- little bird on the trellis top -->
+<g transform="translate(646 314)">
+  <ellipse class="ws" cx="0" cy="-9" rx="12" ry="9.500" fill="#b7a58c"/>
+  <path class="ws" fill="#a39078" d="M8 -12 L24 -15 L10 -5Z"/>
+  <ellipse class="ws" cx="-4" cy="-6" rx="7" ry="6" fill="#dd9b6e"/>
+  <circle cx="-5" cy="-13" r="1.5" fill="#3f302a"/><path d="M-12 -11 L-17 -9.500 L-12 -8Z" fill="#c9954f"/>
+  <path d="M-2 0 L-2 4 M3 0 L3 4" stroke="#7b6452" stroke-width="1.2"/>
+</g>
+</g>
+
+<!-- stage 4: flowering vine -->
+<g transform="translate(795 534) scale(1.25) translate(-795 -534)">
+<use href="#trellis" x="795" y="532"/>
+<path class="w" fill="#a9c486" opacity=".45" d="M768 520 C 754 470 770 400 790 360 C 800 345 812 350 818 366 C 834 410 834 480 822 520Z"/>
+<path class="vine" d="M795 534 C 772 502 818 472 792 440 C 772 412 814 390 796 360 C 791 350 796 342 800 334"/>
+<path class="vine" d="M790 474 C 770 458 766 432 775 412" stroke-width="2.4"/>
+<path class="vine" d="M800 424 C 822 408 826 386 819 366" stroke-width="2.4"/>
+<use href="#lp" fill="#8fb36b" transform="translate(786 512) rotate(-14)"/>
+<use href="#lp" fill="#a3c07a" transform="translate(806 488) rotate(12)"/>
+<use href="#lp" fill="#7fa65e" transform="translate(790 462) rotate(-10)"/>
+<use href="#lp" fill="#8fb36b" transform="translate(772 436) rotate(-20) scale(.9)"/>
+<use href="#lp" fill="#a3c07a" transform="translate(808 440) rotate(14) scale(.95)"/>
+<use href="#lp" fill="#8fb36b" transform="translate(794 414) rotate(-6) scale(.9)"/>
+<use href="#lp" fill="#93b76c" transform="translate(820 394) rotate(18) scale(.85)"/>
+<use href="#lp" fill="#7fa65e" transform="translate(800 384) rotate(4) scale(.85)"/>
+<use href="#lp" fill="#a3c07a" transform="translate(797 356) rotate(-6) scale(.75)"/>
+<use href="#flower" transform="translate(768 478) rotate(-28) scale(.95)"/>
+<use href="#flower" transform="translate(824 466) rotate(30)"/>
+<use href="#flower" transform="translate(776 404) rotate(-22) scale(.9)"/>
+<use href="#flower" transform="translate(822 372) rotate(26) scale(.9)"/>
+<use href="#flower" transform="translate(790 348) rotate(-14) scale(.85)"/>
+<use href="#flower" transform="translate(812 422) rotate(16) scale(.8)"/>
+<path class="tend" d="M800 334 c 1 -12 13 -13 11 -4 c -1 5 -7 3 -5 -1"/>
+</g>
+<!-- butterfly -->
+<g class="fly"><g transform="translate(872 330) rotate(-18) scale(1.2)">
+  <ellipse cx="-7" cy="-4" rx="8" ry="6" fill="#f0d8a0"/><ellipse cx="7" cy="-4" rx="8" ry="6" fill="#f0d8a0"/>
+  <ellipse cx="-5" cy="4" rx="5" ry="4" fill="#e6b9b0"/><ellipse cx="5" cy="4" rx="5" ry="4" fill="#e6b9b0"/>
+  <ellipse cx="0" cy="0" rx="1.6" ry="7" fill="#6b5444"/>
+</g></g>
+
+<!-- stage 5: ripe, ready to harvest -->
+<g transform="translate(945 534) scale(1.25) translate(-945 -534)">
+<circle class="soft" cx="945" cy="440" r="112" fill="#f8e6a6" opacity=".6"/>
+<use href="#trellis" x="945" y="532"/>
+<path class="w" fill="#9dbd7c" opacity=".6" d="M902 522 C 884 470 896 392 930 346 C 942 328 958 332 968 350 C 996 398 1000 474 986 522Z"/>
+<path class="vine" d="M945 534 C 918 500 972 470 944 438 C 920 410 968 388 948 356 C 942 346 946 336 950 328"/>
+<path class="vine" d="M938 490 C 912 474 906 440 916 414" stroke-width="2.4"/>
+<path class="vine" d="M952 446 C 980 430 984 400 974 376" stroke-width="2.4"/>
+<path class="vine" d="M950 506 C 972 498 984 480 984 462" stroke-width="2.4"/>
+<use href="#lp" fill="#7fa65e" transform="translate(930 514) rotate(-16)"/>
+<use href="#lp" fill="#8fb36b" transform="translate(962 508) rotate(14)"/>
+<use href="#lp" fill="#a3c07a" transform="translate(912 488) rotate(-24)"/>
+<use href="#lp" fill="#8fb36b" transform="translate(948 480) rotate(6)"/>
+<use href="#lp" fill="#7fa65e" transform="translate(982 474) rotate(22)"/>
+<use href="#lp" fill="#8fb36b" transform="translate(908 448) rotate(-20) scale(.95)"/>
+<use href="#lp" fill="#a3c07a" transform="translate(940 446) rotate(-4)"/>
+<use href="#lp" fill="#8fb36b" transform="translate(974 432) rotate(18)"/>
+<use href="#lp" fill="#7fa65e" transform="translate(918 414) rotate(-16) scale(.92)"/>
+<use href="#lp" fill="#a3c07a" transform="translate(952 404) rotate(8) scale(.95)"/>
+<use href="#lp" fill="#8fb36b" transform="translate(980 392) rotate(22) scale(.88)"/>
+<use href="#lp" fill="#93b76c" transform="translate(936 376) rotate(-12) scale(.88)"/>
+<use href="#lp" fill="#7fa65e" transform="translate(962 366) rotate(12) scale(.85)"/>
+<use href="#lp" fill="#a3c07a" transform="translate(948 346) rotate(-4) scale(.75)"/>
+<use href="#flower" transform="translate(986 360) rotate(30) scale(.8)"/>
+<use href="#flower" transform="translate(906 392) rotate(-30) scale(.8)"/>
+<use href="#pod" transform="translate(920 418) rotate(12) scale(1.02)"/>
+<use href="#pod" transform="translate(970 400) rotate(-12) scale(1)"/>
+<use href="#pod" transform="translate(946 448) rotate(4) scale(1.08)"/>
+<use href="#pod" transform="translate(992 446) rotate(-16) scale(.96)"/>
+<use href="#pod" transform="translate(904 462) rotate(18) scale(.98)"/>
+<use href="#pod" transform="translate(968 484) rotate(-8) scale(.94)"/>
+<use href="#pod" transform="translate(928 372) rotate(8) scale(.8)"/>
+<path class="tend" d="M950 328 c 1 -12 13 -13 11 -4 c -1 5 -7 3 -5 -1"/>
+<g fill="#e0ad42">
+  <use href="#star" class="spark" transform="translate(1012 350) scale(1.25)"/>
+  <use href="#star" class="spark b" transform="translate(880 384) scale(.95)"/>
+  <use href="#star" class="spark c" transform="translate(1022 430) scale(.8)"/>
+  <use href="#star" class="spark b" transform="translate(896 322) scale(.7)"/>
+  <use href="#star" class="spark c" transform="translate(986 316) scale(.6)"/>
+</g>
+</g>
+
+<!-- stone edging in front of the bed -->
+<g class="ws" fill="#d9cfbd">
+  <ellipse cx="286" cy="572" rx="19" ry="11"/><ellipse cx="366" cy="590" rx="23" ry="12"/><ellipse cx="458" cy="596" rx="22" ry="12"/>
+  <ellipse cx="552" cy="598" rx="24" ry="12"/><ellipse cx="648" cy="599" rx="22" ry="12"/><ellipse cx="742" cy="598" rx="24" ry="12"/>
+  <ellipse cx="836" cy="596" rx="22" ry="12"/><ellipse cx="926" cy="590" rx="23" ry="12"/><ellipse cx="1006" cy="572" rx="19" ry="11"/>
+</g>
+<g class="ws" fill="#c6bba8">
+  <ellipse cx="324" cy="583" rx="20" ry="11"/><ellipse cx="412" cy="594" rx="21" ry="11"/><ellipse cx="505" cy="598" rx="22" ry="11"/>
+  <ellipse cx="600" cy="600" rx="21" ry="11"/><ellipse cx="695" cy="600" rx="22" ry="11"/><ellipse cx="789" cy="598" rx="21" ry="11"/>
+  <ellipse cx="882" cy="594" rx="21" ry="11"/><ellipse cx="968" cy="583" rx="20" ry="11"/>
+</g>
+
+<!-- stepping stones -->
+<g class="w" fill="#d5cab7">
+  <ellipse cx="876" cy="636" rx="28" ry="9"/><ellipse cx="908" cy="668" rx="34" ry="11"/><ellipse cx="874" cy="706" rx="40" ry="13"/><ellipse cx="916" cy="752" rx="48" ry="15"/>
+</g>
+
+<!-- ============ basket ============ -->
+<g transform="translate(292 690)">
+  <ellipse class="soft" cx="6" cy="2" rx="74" ry="10" fill="#6f8a5c" opacity=".35"/>
+  <path class="pap" d="M-54 -54 C -50 -20 -44 -6 -36 0 L36 0 C 44 -6 50 -20 54 -54Z"/>
+  <path class="ws" d="M-47 -54 C -44 -124 44 -124 47 -54" fill="none" stroke="#b98c4f" stroke-width="8" stroke-linecap="round"/>
+  <ellipse class="ws" cx="0" cy="-54" rx="50" ry="10" fill="#a47a47"/>
+  <use href="#pod" transform="translate(-34 -62) rotate(-72) scale(1.15)"/>
+  <use href="#pod" transform="translate(-14 -74) rotate(-100) scale(1.2)"/>
+  <use href="#pod" transform="translate(30 -76) rotate(100) scale(1.15)"/>
+  <use href="#pod" transform="translate(-30 -52) rotate(-88) scale(1.25)"/>
+  <use href="#pea" x="-6" y="-60"/><use href="#pea" x="8" y="-64"/><use href="#pea" x="36" y="-58"/>
+  <path class="w" fill="#d6ad6c" d="M-54 -54 C -50 -20 -44 -6 -36 0 L36 0 C 44 -6 50 -20 54 -54 C 30 -44 -30 -44 -54 -54Z"/>
+  <path class="ws" fill="#c69856" d="M-56 -56 C -30 -44 30 -44 56 -56 C 56 -50 54 -47 52 -46 C 30 -36 -30 -36 -52 -46 C -54 -47 -56 -50 -56 -56Z"/>
+  <g class="pen" stroke="#8c6a3c" opacity=".55">
+    <path d="M-49 -32 C -20 -22 20 -22 49 -32"/><path d="M-45 -20 C -20 -11 20 -11 45 -20"/><path d="M-40 -9 C -20 -2 20 -2 40 -9"/>
+    <path d="M-30 -38 L-27 -3"/><path d="M-10 -36 L-9 -1"/><path d="M10 -36 L9 -1"/><path d="M30 -38 L27 -3"/>
+  </g>
+  <!-- loose peas and an open pod on the grass -->
+  <use href="#pea" x="70" y="-4"/><use href="#pea" x="86" y="2"/><use href="#pea" x="78" y="-16"/><use href="#pea" x="-70" y="0"/>
+  <g transform="translate(96 12)">
+    <path class="ws" fill="#a6ca68" d="M0 0 C 14 14 46 14 60 0 C 46 5 14 5 0 0Z"/>
+    <use href="#pea" x="14" y="2"/><use href="#pea" x="26" y="4"/><use href="#pea" x="38" y="4"/><use href="#pea" x="49" y="2"/>
+  </g>
+</g>
+
+<!-- ============ the cat ============ -->
+<g transform="translate(1096 676)">
+  <ellipse class="soft" cx="10" cy="6" rx="84" ry="11" fill="#6f8a5c" opacity=".4"/>
+  <!-- white paper halo -->
+  <g class="pap">
+    <use href="#cTail"/><use href="#cBody"/>
+    <g transform="rotate(-8 -12 -100)"><use href="#cEarL"/><use href="#cEarR"/><use href="#cHead"/></g>
+  </g>
+  <!-- happy tail, up and curled -->
+  <use href="#cTail" class="ws" stroke="#dc9c5a"/>
+  <path class="ws" d="M89 -72 C 84 -93 62 -91 66 -75" fill="none" stroke="#c88446" stroke-width="15" stroke-linecap="round"/>
+  <g class="ws" fill="none" stroke="#c88446" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M66 -27 L75 -14"/><path d="M80 -40 L92 -32"/><path d="M84 -56 L98 -54"/></g>
+  <!-- body -->
+  <use href="#cBody" class="w" fill="#e3a868"/>
+  <ellipse class="w" cx="34" cy="-23" rx="26" ry="24" fill="#d99a58" opacity=".7"/>
+  <g class="ws" fill="none" stroke="#c88446" stroke-width="5" stroke-linecap="round" opacity=".8">
+    <path d="M36 -92 C 28 -88 24 -84 20 -78"/><path d="M51 -72 C 41 -70 35 -67 30 -61"/><path d="M57 -52 C 47 -52 41 -50 36 -45"/>
+  </g>
+  <ellipse class="ws" cx="32" cy="-3" rx="17" ry="7" fill="#f6e6cb"/>
+  <path class="ws" fill="#e8b174" d="M-39 -58 C -41 -30 -41 -10 -41 -4 C -41 4 -20 4 -20 -4 C -20 -14 -19 -30 -18 -58Z"/>
+  <path class="ws" fill="#e8b174" d="M-16 -58 C -18 -30 -18 -10 -18 -4 C -18 4 3 4 3 -4 C 3 -14 4 -30 5 -58Z"/>
+  <path class="w" fill="#f8ecd6" d="M-39 -56 C -42 -76 -31 -90 -12 -93 C 6 -90 10 -76 6 -56 C 0 -40 -33 -40 -39 -56Z"/>
+  <ellipse class="ws" cx="-30.500" cy="-3" rx="11.500" ry="6.500" fill="#f8ecd6"/><ellipse class="ws" cx="-7.500" cy="-3" rx="11.500" ry="6.500" fill="#f8ecd6"/>
+  <g class="pen" opacity=".45"><path d="M-34 -1 L-34 2 M-28 -1 L-28 2 M-11 -1 L-11 2 M-5 -1 L-5 2"/></g>
+  <use href="#cBody" class="pen" opacity=".4"/>
+  <!-- head, tilted up towards the peas -->
+  <g transform="rotate(-8 -12 -100)">
+    <use href="#cEarL" class="ws" fill="#e3a868"/><use href="#cEarR" class="ws" fill="#e3a868"/>
+    <path class="ws" fill="#e8b3aa" d="M-62 -168 C -64 -186 -61 -198 -58 -203 C -51 -198 -42 -191 -36 -185Z"/>
+    <path class="ws" fill="#e8b3aa" d="M12 -187 C 20 -195 30 -203 38 -204 C 41 -195 41 -182 39 -170Z"/>
+    <use href="#cHead" class="w" fill="#e6ad6e"/>
+    <g class="ws" fill="none" stroke="#c88446" stroke-width="5.500" stroke-linecap="round" opacity=".85">
+      <path d="M-24 -189 L-23 -173"/><path d="M-11 -190 L-11 -170"/><path d="M2 -189 L1 -173"/>
+      <path d="M47 -146 L34 -143"/><path d="M47 -131 L35 -131"/><path d="M-72 -146 L-62 -144"/>
+    </g>
+    <use href="#cHead" class="pen" opacity=".4"/>
+    <!-- face sits a little to the left: she is looking at the peas -->
+    <g transform="translate(-7 -1)">
+    <ellipse class="ws" cx="-22" cy="-115" rx="27" ry="17" fill="#f8ecd6"/>
+    <circle cx="-57" cy="-119" r="10" fill="#e9a09c" opacity=".5" class="ws"/><circle cx="19" cy="-121" r="10" fill="#e9a09c" opacity=".5" class="ws"/>
+    <ellipse cx="-47" cy="-137" rx="10" ry="12.500" fill="#3f302a"/><ellipse cx="2" cy="-139" rx="10" ry="12.500" fill="#3f302a"/>
+    <circle cx="-51" cy="-142.500" r="4" fill="#fffaf0"/><circle cx="-2" cy="-144.500" r="4" fill="#fffaf0"/>
+    <circle cx="-43" cy="-131" r="1.900" fill="#fffaf0" opacity=".85"/><circle cx="6" cy="-133" r="1.900" fill="#fffaf0" opacity=".85"/>
+    <!-- nose and mouth -->
+    <path d="M-27 -123 L-18 -123 L-22.500 -117.500Z" fill="#d8898a" stroke="#d8898a" stroke-width="2" stroke-linejoin="round"/>
+    <path class="pen" stroke="#6b4f40" stroke-width="1.700" opacity=".85" d="M-22.500 -116 L-22.500 -113 M-30 -112 q3.700 5 7.500 -1 q3.800 6 7.500 1"/>
+    <g class="pen" opacity=".4" stroke-width="1.100">
+      <path d="M-56 -114 L-84 -119"/><path d="M-56 -110 L-82 -106"/><path d="M12 -114 L42 -121"/><path d="M12 -110 L42 -107"/>
+    </g>
+    </g>
+  </g>
+</g>
+
+<!-- ============ foreground bits ============ -->
+<use href="#mush" transform="translate(84 700) scale(1.25)"/>
+<use href="#mush" transform="translate(120 716) scale(.85)"/>
+<use href="#mush" transform="translate(52 720) scale(.7)"/>
+<g fill="#7a9b5d">
+  <use href="#frond" transform="translate(1228 792) rotate(-34) scale(1.25)"/>
+  <use href="#frond" transform="translate(1238 792) rotate(-8) scale(1.1)"/>
+  <use href="#frond" transform="translate(1246 792) rotate(20) scale(.9)"/>
+</g>
+<g fill="#89a867"><use href="#frond" transform="translate(1218 794) rotate(-58) scale(1)"/></g>
+<g fill="#7a9b5d">
+  <use href="#frond" transform="translate(170 796) rotate(34) scale(1.05)"/>
+  <use href="#frond" transform="translate(160 796) rotate(8) scale(.9)"/>
+</g>
+<g fill="#89a867"><use href="#frond" transform="translate(180 798) rotate(60) scale(.85)"/></g>
+
+<use href="#tuft" x="420" y="650"/><use href="#tuft" x="560" y="660"/><use href="#tuft" x="716" y="650"/><use href="#tuft" x="990" y="716"/>
+<use href="#tuft" x="150" y="662"/><use href="#tuft" x="30" y="664"/><use href="#tuft" x="1196" y="670"/><use href="#tuft" x="1250" y="672"/><use href="#tuft" x="408" y="770"/><use href="#tuft" x="1160" y="560"/><use href="#tuft" x="1010" y="760"/>
+<use href="#daisy" x="330" y="748"/><use href="#daisy" x="350" y="762"/><use href="#daisy" x="314" y="766"/>
+<use href="#pinkfl" x="968" y="650"/><use href="#pinkfl" x="984" y="664"/><use href="#pinkfl" x="1176" y="596"/>
+<use href="#bluefl" x="560" y="690"/><use href="#bluefl" x="574" y="700"/><use href="#bluefl" x="548" y="702"/>
+<use href="#daisy" x="1168" y="700"/><use href="#daisy" x="1150" y="716"/>
+<use href="#pinkfl" x="330" y="640"/><use href="#bluefl" x="700" y="676"/><use href="#bluefl" x="714" y="684"/>
+
+<!-- ============ HUD ============ -->
+<!-- pea counter tag -->
+<g transform="translate(26 26)">
+  <path class="pen" stroke="#c9a35c" stroke-width="2" opacity=".9" d="M17 26 C 4 14 -6 4 -22 -14"/>
+  <use href="#tag" fill="#4a3a2c" opacity=".22" transform="translate(3 5)" filter="url(#shadow)"/>
+  <use href="#tag" fill="#fbf5e6"/><use href="#tag" class="pen"/>
+  <circle cx="17" cy="26" r="4.500" fill="#7d9a68"/>
+  <g transform="translate(52 27) scale(2)"><use href="#pea"/></g>
+  <text class="num" x="74" y="40" font-size="38">128</text>
+</g>
+<!-- heart counter tag -->
+<g transform="translate(202 26)">
+  <path class="pen" stroke="#c9a35c" stroke-width="2" opacity=".9" d="M17 26 C 8 12 4 0 0 -30"/>
+  <g transform="scale(.82 1)"><use href="#tag" fill="#4a3a2c" opacity=".22" transform="translate(3 5)" filter="url(#shadow)"/><use href="#tag" fill="#fbf5e6"/><use href="#tag" class="pen"/></g>
+  <circle cx="14" cy="26" r="4.500" fill="#7d9a68"/>
+  <path class="ws" fill="#d98a90" transform="translate(46 30) scale(1.55)" d="M0 6 C -15 -5 -8 -16 0 -8 C 8 -16 15 -5 0 6Z"/>
+  <text class="num" x="70" y="40" font-size="38">12</text>
+</g>
+
+<!-- quest card -->
+<g transform="translate(455 20)">
+  <rect x="3" y="5" width="370" height="80" rx="9" fill="#4a3a2c" opacity=".22" filter="url(#shadow)"/>
+  <rect width="370" height="80" rx="9" fill="#fbf5e6"/><rect class="pen" width="370" height="80" rx="9"/>
+  <g transform="translate(185 -2) rotate(-3)"><rect class="ws" x="-38" y="-9" width="76" height="20" fill="#e3b3b0" opacity=".8"/><g stroke="#f6dedb" stroke-width="3" opacity=".8"><path d="M-24 -8 L-24 10 M-8 -8 L-8 10 M8 -8 L8 10 M24 -8 L24 10"/></g></g>
+  <!-- little cat face -->
+  <g transform="translate(42 44)">
+    <path class="ws" fill="#e3a868" d="M-21 -8 L-19 -27 L-5 -18Z"/><path class="ws" fill="#e3a868" d="M21 -8 L19 -27 L5 -18Z"/>
+    <ellipse class="ws" cx="0" cy="0" rx="23" ry="19" fill="#e6ad6e"/>
+    <ellipse class="ws" cx="0" cy="7" rx="10" ry="6.500" fill="#f8ecd6"/>
+    <ellipse cx="-9" cy="-2" rx="3" ry="3.800" fill="#3f302a"/><ellipse cx="9" cy="-2" rx="3" ry="3.800" fill="#3f302a"/>
+    <circle cx="-10" cy="-3.500" r="1.100" fill="#fffaf0"/><circle cx="8" cy="-3.500" r="1.100" fill="#fffaf0"/>
+    <path d="M-2.300 4 L2.300 4 L0 6.800Z" fill="#d8898a"/>
+    <path d="M-4 9 q2 2.500 4 -.5 q2 3 4 .5" fill="none" stroke="#6b4f40" stroke-width="1.100" stroke-linecap="round"/>
+  </g>
+  <text class="num" x="80" y="38" font-size="33">Oogst 10 erwtjes</text>
+  <rect x="80" y="50" width="214" height="17" rx="8.500" fill="#efe5cf"/>
+  <rect class="ws" x="82" y="52" width="127" height="13" rx="6.500" fill="#a1c666"/>
+  <rect class="pen" x="80" y="50" width="214" height="17" rx="8.500"/>
+  <text class="txt" x="306" y="66" font-size="22">6/10</text>
+</g>
+
+<!-- journal button -->
+<g transform="translate(1212 62)">
+  <circle cx="3" cy="5" r="38" fill="#4a3a2c" opacity=".24" filter="url(#shadow)"/>
+  <circle r="38" fill="#fbf5e6"/><circle class="ws" r="33.500" fill="none" stroke="#e5c98c" stroke-width="4"/><circle class="pen" r="38"/>
+  <path class="ws" fill="#8fae74" d="M-23 -13 L-1 -9 L-1 17 L-23 13Z"/><path class="ws" fill="#8fae74" d="M23 -13 L1 -9 L1 17 L23 13Z"/>
+  <path fill="#fbf5e6" d="M-20 -14 L-1 -11 L-1 13 L-20 10Z"/><path fill="#fbf5e6" d="M20 -14 L1 -11 L1 13 L20 10Z"/>
+  <g class="pen" opacity=".5"><path d="M-16 -7 L-5 -5 M-16 -1 L-5 1 M-16 5 L-5 7 M16 -7 L5 -5 M16 -1 L5 1"/><path d="M-20 -14 L-1 -11 L-1 13 L-20 10Z M20 -14 L1 -11 L1 13 L20 10Z"/></g>
+  <path class="ws" fill="#d98a90" d="M9 3 L15 2 L15 18 L12 14 L9 19Z"/>
+</g>
+
+<!-- tool buttons -->
+<g>
+  <!-- watering can -->
+  <g transform="translate(505 730)">
+    <circle cx="3" cy="5" r="39" fill="#4a3a2c" opacity=".24" filter="url(#shadow)"/>
+    <circle r="39" fill="#fbf5e6"/><circle class="pen" r="39"/>
+    <path class="ws" d="M-13 -7 C -30 -9 -30 14 -15 11" fill="none" stroke="#8fb1c2" stroke-width="4" stroke-linecap="round"/>
+    <path class="ws" fill="#8fb1c2" d="M12 4 L26 -11 L30 -7 L14 12Z"/>
+    <path class="ws" fill="#a2c1cf" d="M-15 -9 L13 -9 L15 17 L-17 17Z"/>
+    <path class="ws" fill="#8fb1c2" d="M23 -17 L35 -5 L31 -2 L20 -13Z"/>
+    <g fill="#8fb1c2" opacity=".8"><circle cx="34" cy="4" r="1.600"/><circle cx="29" cy="8" r="1.600"/><circle cx="36" cy="11" r="1.600"/></g>
+  </g>
+  <!-- seed bag -->
+  <g transform="translate(597 730)">
+    <circle cx="3" cy="5" r="39" fill="#4a3a2c" opacity=".24" filter="url(#shadow)"/>
+    <circle r="39" fill="#fbf5e6"/><circle class="pen" r="39"/>
+    <path class="ws" fill="#dcc79d" d="M-12 -14 C -22 -4 -22 14 -16 21 L16 21 C 22 14 22 -4 12 -14Z"/>
+    <path class="ws" fill="#e6d4ad" d="M-13 -24 C -8 -20 8 -20 13 -24 L10 -13 L-10 -13Z"/>
+    <path class="pen" stroke="#b0784f" stroke-width="2.200" opacity=".85" d="M-11 -14 C -4 -11 4 -11 11 -14"/>
+    <circle class="ws" cx="0" cy="5" r="8" fill="#a1c666"/><circle cx="-2.500" cy="2.500" r="2" fill="#e3efbb"/>
+  </g>
+  <!-- harvest basket: selected -->
+  <g transform="translate(689 720)">
+    <circle cx="3" cy="7" r="47" fill="#4a3a2c" opacity=".26" filter="url(#shadow)"/>
+    <circle r="47" fill="#fbf5e6"/>
+    <circle class="w" r="47" fill="#f3dc98" opacity=".9"/>
+    <circle class="ws" r="42" fill="none" stroke="#d9ac4e" stroke-width="3.500"/>
+    <circle class="pen" r="47"/>
+    <path class="ws" d="M-20 -6 C -18 -36 18 -36 20 -6" fill="none" stroke="#b98c4f" stroke-width="5" stroke-linecap="round"/>
+    <circle class="ws" cx="-9" cy="-8" r="6.500" fill="#a1c666"/><circle class="ws" cx="3" cy="-11" r="6.500" fill="#a1c666"/><circle class="ws" cx="13" cy="-7" r="6" fill="#a1c666"/>
+    <path class="ws" fill="#d6ad6c" d="M-25 -6 C -23 10 -20 18 -16 22 L16 22 C 20 18 23 10 25 -6 C 12 -1 -12 -1 -25 -6Z"/>
+    <g class="pen" stroke="#8c6a3c" opacity=".55"><path d="M-22 4 C -8 9 8 9 22 4"/><path d="M-19 13 C -8 17 8 17 19 13"/><path d="M-9 0 L-8 21 M9 0 L8 21"/></g>
+  </g>
+  <!-- market stall -->
+  <g transform="translate(783 730)">
+    <circle cx="3" cy="5" r="39" fill="#4a3a2c" opacity=".24" filter="url(#shadow)"/>
+    <circle r="39" fill="#fbf5e6"/><circle class="pen" r="39"/>
+    <path class="ws" fill="#c7a67c" d="M-20 -4 L-16 -4 L-16 22 L-20 22Z M16 -4 L20 -4 L20 22 L16 22Z"/>
+    <path class="ws" fill="#d6ad6c" d="M-23 6 L23 6 L23 13 L-23 13Z"/>
+    <path class="ws" fill="#dc9aa3" d="M-26 -20 L26 -20 L28 -6 C 24 -1 19 -1 15.500 -6 C 12 -1 7 -1 3.800 -6 C 0 -1 -5 -1 -7.800 -6 C -11 -1 -16 -1 -19.500 -6 C -23 -1 -27 -2 -28 -6Z"/>
+    <g fill="#fbf5e6" opacity=".85"><path d="M-17 -20 L-8 -20 L-8.500 -6 L-18.500 -6Z"/><path d="M3 -20 L12 -20 L14 -6 L4.500 -6Z"/></g>
+    <circle class="ws" cx="-6" cy="1" r="4.500" fill="#a1c666"/><circle class="ws" cx="5" cy="1" r="4.500" fill="#a1c666"/>
+  </g>
+</g>
+
+<!-- style label -->
+<g transform="translate(24 752)">
+  <rect class="ws" width="168" height="30" rx="4" fill="#fbf5e6" opacity=".92"/>
+  <text class="txt" x="12" y="22" font-size="20">Stijl A · Aquarel</text>
+</g>
+
+<!-- ============ paper grain over everything ============ -->
+<rect width="1280" height="800" filter="url(#mottle)" opacity=".2" style="mix-blend-mode:multiply" pointer-events="none"/>
+<rect width="1280" height="800" filter="url(#grain)" opacity=".24" style="mix-blend-mode:multiply" pointer-events="none"/>
+</svg>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sprite sheet</title>
+<style>
+  html, body { margin: 0; background: transparent; }
+  body.preview { background: #c9d6a0; font: 12px sans-serif; color: #3b3b2a; }
+  body.preview.paper { background: #f6eedd; }
+  body.preview.night { background: #4c5f78; }
+  #sheet { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; padding: 24px; }
+  .cell { position: relative; flex: none; }
+  .cell svg { display: block; overflow: hidden; }
+  .cell label { display: none; }
+  body.preview .cell { outline: 1px dashed rgba(60, 60, 40, .45); margin-bottom: 16px; }
+  body.preview .cell label { display: block; position: absolute; left: 0; top: 100%; white-space: nowrap; }
+  body.preview .cell i { position: absolute; width: 9px; height: 9px; margin: -5px 0 0 -5px; border: 1px solid #d22; border-radius: 50%; }
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<div id="sheet"></div>
+<script type="module">
+  // dev/bake.html?mod=<module>            sprites of art/<module>.js, ready for dev/bake.mjs
+  //   &preview        contact sheet on meadow green with names, outlines and a red anchor mark
+  //   &preview=paper  the same on paper colour, &preview=night on a dusk colour
+  //   &only=id1,id2   just these sprites (ids, or the start of an id followed by *)
+  //   &zoom=2         enlarge (preview only)
+  import { DEFS, CSS, P } from '../art/wc.js';
+  const q = new URLSearchParams(location.search);
+  const mod = q.get('mod');
+  const preview = q.has('preview');
+  const zoom = preview ? Number(q.get('zoom') || 1) : 1;
+  const only = (q.get('only') || '').split(',').filter(Boolean);
+  const wanted = (id) => !only.length || only.some((o) => (o.endsWith('*') ? id.startsWith(o.slice(0, -1)) : id === o));
+  document.getElementById('defs').innerHTML = DEFS;
+  document.head.append(Object.assign(document.createElement('style'), { textContent: CSS }));
+  if (preview) document.body.classList.add('preview', q.get('preview') || 'meadow');
+  try {
+    const m = await import(`../art/${mod}.js`);
+    const list = (m.default || m.sprites).filter((s) => wanted(s.id));
+    const seen = new Set();
+    const sheet = document.getElementById('sheet');
+    for (const s of list) {
+      if (seen.has(s.id)) console.error('duplicate sprite id ' + s.id);
+      seen.add(s.id);
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.dataset.id = s.id;
+      cell.dataset.meta = JSON.stringify([s.w, s.h, s.ax, s.ay, s.opaque ? 1 : 0]);
+      cell.style.width = s.w * zoom + 'px';
+      cell.style.height = s.h * zoom + 'px';
+      const back = s.opaque ? `<rect width="${s.w}" height="${s.h}" fill="${P.paper}"/>` : `<rect width="${s.w}" height="${s.h}" fill="none"/>`;
+      cell.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${s.w * zoom}" height="${s.h * zoom}" viewBox="0 0 ${s.w} ${s.h}">`
+        + `<g filter="url(#${s.opaque ? 'paperBg' : 'paperOn'})">${back}${s.body}</g></svg>`
+        + `<label>${s.id} ${s.w}x${s.h}</label>` + (preview ? `<i style="left:${s.ax * zoom}px;top:${s.ay * zoom}px"></i>` : '');
+      sheet.append(cell);
+    }
+    window.BAKE_COUNT = list.length;
+  } catch (e) {
+    console.error(String(e && e.stack || e));
+    document.body.append('ERROR: ' + e);
+    window.BAKE_COUNT = -1;
+  }
+  window.BAKE_READY = true;
+</script>

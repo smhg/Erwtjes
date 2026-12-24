@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erwtjes · drie stijlen</title>
+<style>
+  @font-face { font-family: "Fredoka"; src: url("../fonts/Fredoka.ttf"); font-weight: 300 700; }
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px clamp(14px, 4vw, 48px) 60px;
+    background: #f4f1e6; color: #33402f;
+    font-family: "Fredoka", system-ui, sans-serif; line-height: 1.45;
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(26px, 4vw, 40px); font-weight: 600; }
+  p.lead { margin: 0 0 26px; max-width: 62ch; font-size: 17px; color: #586650; }
+  .style { margin: 0 auto 34px; max-width: 1280px; }
+  .style h2 { margin: 0 0 2px; font-size: 24px; font-weight: 600; }
+  .style p { margin: 0 0 10px; max-width: 70ch; color: #586650; }
+  .frame {
+    display: block; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 8px 26px rgba(60, 70, 40, .22); background: #fff;
+    aspect-ratio: 1280 / 800; width: 100%;
+  }
+  .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  a.open {
+    display: inline-block; margin-top: 10px; padding: 6px 16px; border-radius: 99px;
+    background: #7fae5b; color: #fff; text-decoration: none; font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <h1>Erwtjes · kies een stijl</h1>
+  <p class="lead">Drie keer hetzelfde tuintje, drie keer anders getekend. Welke vind je het mooist? De beweging is echt (de pagina's leven), dus kijk gerust even.</p>
+
+  <section class="style">
+    <h2>A · Aquarel</h2>
+    <p>Zacht geschilderd prentenboek: waterverf op crèmekleurig papier, rustige kleuren.</p>
+    <div class="frame"><iframe src="aquarel.html" title="Stijl A, aquarel"></iframe></div>
+    <a class="open" href="aquarel.html">Groot bekijken</a>
+  </section>
+
+  <section class="style">
+    <h2>B · Papierknipsel</h2>
+    <p>Uit papier geknipt en in laagjes gelegd, met zachte schaduwen ertussen, als een kijkdoos.</p>
+    <div class="frame"><iframe src="knipsel.html" title="Stijl B, papierknipsel"></iframe></div>
+    <a class="open" href="knipsel.html">Groot bekijken</a>
+  </section>
+
+  <section class="style">
+    <h2>C · Kawaii</h2>
+    <p>Ronde stickers met dikke zachte lijntjes, frisse pastelkleuren en erwtjes met een gezichtje.</p>
+    <div class="frame"><iframe src="kawaii.html" title="Stijl C, kawaii"></iframe></div>
+    <a class="open" href="kawaii.html">Groot bekijken</a>
+  </section>
+</body>
+</html>
